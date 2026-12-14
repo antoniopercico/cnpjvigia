@@ -105,9 +105,10 @@ input:focus{outline:none;border-color:var(--cv-marinho);background:var(--cv-bran
 .v-card .k{font-size:13px;color:var(--cv-texto);font-weight:500}
 .v-score{display:flex;align-items:baseline;gap:8px;margin-top:6px}
 .v-score b{font-size:56px;line-height:1;letter-spacing:-.04em}
-.v-score span{font-weight:600;color:var(--cv-regular)}
+.v-score span{font-weight:600;color:var(--cv-atencao)}
 .v-bar{height:6px;border-radius:99px;background:var(--cv-glacial-2);margin-top:14px;overflow:hidden}
-.v-bar i{display:block;height:100%;width:92%;background:var(--cv-jade);border-radius:99px}
+.v-bar i{display:block;height:100%;width:61%;background:var(--cv-atencao);border-radius:99px}
+.v-rows em.bad{color:var(--cv-irregular)}
 .v-rows{margin-top:14px;display:grid;gap:8px;font-size:14px}
 .v-rows div{display:flex;justify-content:space-between;gap:12px}
 .v-rows em{font-style:normal;font-weight:600}
@@ -269,8 +270,8 @@ footer .legal{margin-top:48px;padding-top:24px;border-top:1px solid rgba(255,255
 <main>
 <section class="hero" id="consulta"><div class="wrap">
 <div>
-<h1>Como está a situação fiscal do seu CNPJ?</h1>
-<p class="lead">Consulte grátis os registros públicos da sua empresa e veja quais pontos merecem atenção.</p>
+<h1 id="h1">Como está a situação fiscal do seu CNPJ?</h1>
+<p class="lead" id="lead">Consulte grátis os registros públicos da sua empresa e veja quais pontos merecem atenção.</p>
 <form id="fc" novalidate>
 <label for="cnpj">CNPJ da empresa</label>
 <div class="input field"><svg aria-hidden="true"><use href="#i-building"/></svg><input id="cnpj" name="cnpj" inputmode="numeric" autocomplete="off" placeholder="00.000.000/0000-00" maxlength="18" aria-describedby="e1"></div>
@@ -284,9 +285,9 @@ footer .legal{margin-top:48px;padding-top:24px;border-top:1px solid rgba(255,255
 <svg class="v-mark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 242"><g transform="translate(-166 -307)"><path fill="#FFFFFF" fill-rule="evenodd" d="M168 328 Q164 314 184 314 H246 Q268 314 278 335 L341 457 453 382 400 494 Q395 506 381 516 L344 543 Q328 554 312 543 L274 517 Q262 509 255 495 Z "/><path fill="#FFFFFF" d="M337 404 L374 329 Q385 308 410 308 H481 Q488 308 485 314 L453 382 H418 Q414 382 409 384 L346 412 Q332 417 337 404Z"/></g></svg>
 <div class="v-card" aria-hidden="true">
 <p class="k">Saúde fiscal</p>
-<div class="v-score"><b>92</b><span>de 100 · Em ordem</span></div>
+<div class="v-score"><b>61</b><span>de 100 · Atenção</span></div>
 <div class="v-bar"><i></i></div>
-<div class="v-rows"><div><span class="muted">Dívida ativa da União</span><em>Nada consta</em></div><div><span class="muted">Sanções federais</span><em>Nada consta</em></div><div><span class="muted">Cadastro na Receita</span><em>Ativo</em></div></div>
+<div class="v-rows"><div><span class="muted">Dívida ativa da União</span><em class="bad">R$ 18.420,00</em></div><div><span class="muted">Sanções federais</span><em>Nada consta</em></div><div><span class="muted">Cadastro na Receita</span><em>Ativo</em></div></div>
 </div>
 <div class="v-toast" aria-hidden="true"><div class="av"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 242"><g transform="translate(-166 -307)"><path fill="#FFFFFF" fill-rule="evenodd" d="M168 328 Q164 314 184 314 H246 Q268 314 278 335 L341 457 453 382 400 494 Q395 506 381 516 L344 543 Q328 554 312 543 L274 517 Q262 509 255 495 Z "/><path fill="#10B995" d="M337 404 L374 329 Q385 308 410 308 H481 Q488 308 485 314 L453 382 H418 Q414 382 409 384 L346 412 Q332 417 337 404Z"/></g></svg></div><p><b>CNPJ Vigia <small>agora</small></b>Nova mensagem na caixa postal do e-CAC. Ela conta como lida em 15 dias.</p></div>
 <p class="v-tag" aria-hidden="true">Exemplo ilustrativo</p>
@@ -356,7 +357,7 @@ footer .legal{margin-top:48px;padding-top:24px;border-top:1px solid rgba(255,255
 <div class="field"><label for="cnpj2">CNPJ que você quer vigiar <span class="muted" style="font-weight:400">(opcional)</span></label><input id="cnpj2" inputmode="numeric" autocomplete="off" placeholder="00.000.000/0000-00" maxlength="18"></div>
 <p class="err" id="e2" role="alert"></p>
 <button class="btn" type="submit" id="bl">Entrar na lista de espera</button>
-<p class="muted small" style="margin-top:12px">Não pedimos senha do gov.br nem certificado. Você fala com a gente antes de qualquer cobrança.</p>
+<p class="muted small" style="margin-top:12px">Não pedimos senha do gov.br nem certificado. Ao entrar, você concorda com a <a href="/privacidade">política de privacidade</a>.</p>
 </form>
 <p class="okmsg" id="ok" role="status"><svg class="ico" aria-hidden="true"><use href="#i-ok"/></svg><span>Pronto. Você está na lista de espera e vamos falar com você no WhatsApp.</span></p>
 </div>
@@ -383,7 +384,7 @@ footer .legal{margin-top:48px;padding-top:24px;border-top:1px solid rgba(255,255
 <div><h4>Fontes públicas</h4><ul><li>Receita Federal, cadastro do CNPJ</li><li>PGFN, dívida ativa da União e do FGTS</li><li>CGU, cadastros CEIS e CNEP</li></ul></div>
 <div><h4>Sobre a nota</h4><p>A nota de saúde fiscal é um indicador do CNPJ Vigia calculado a partir das bases públicas. Não é uma certidão.</p></div>
 </div>
-<div class="legal"><p>© 2026 CNPJ Vigia. Escopo federal.</p></div>
+<div class="legal"><p>© 2026 CNPJ Vigia. Escopo federal.</p><p><a href="/privacidade">Política de privacidade</a> · <a href="/termos">Termos de uso</a></p></div>
 </div></footer>
 
 <script>
@@ -405,6 +406,13 @@ const FAIXA={em_ordem:['Em ordem','regular','i-ok'],atencao:['Atenção','atenca
 const COR={regular:'#047857',atencao:'#B45309',irregular:'#B91C1C'};
 const icon=(id,cls='')=>`<svg class="ico ${cls}" aria-hidden="true"><use href="#${id}"/></svg>`;
 let atual=null,ultimo=null;
+
+// Teste A/B da manchete: ?v=a ou ?v=b força a versão; sem isso, sorteia 50/50 e guarda no aparelho.
+const VAR=(()=>{const q=new URLSearchParams(location.search).get('v');if(q==='a'||q==='b')return q;
+ try{let v=localStorage.getItem('cv_v');if(v!=='a'&&v!=='b'){v=Math.random()<.5?'a':'b';localStorage.setItem('cv_v',v)}return v}catch(e){return'a'}})();
+if(VAR==='b'){$('h1').textContent='Seu CNPJ pode ter dívida ativa e você nem sabe';
+ $('lead').textContent='Veja grátis, em segundos, se a sua empresa está na dívida ativa da União, como está o cadastro na Receita e se há sanção federal.'}
+document.documentElement.dataset.v=VAR;
 
 if(CFG.pixel){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',CFG.pixel);fbq('track','PageView')}
 const track=(ev,p)=>{try{window.fbq&&fbq('track',ev,p)}catch(e){}};
@@ -509,7 +517,7 @@ async function consultar(c,btnRetry){
  $('cnpj2').value=fmt(c);
  $('lead-ctx').textContent=`Vamos vigiar o CNPJ ${fmt(c)}${atual.razao?' ('+atual.razao+')':''} e avisar pelo WhatsApp quando abrir a sua vaga.`;
  render(r);
- track('Search',{search_string:'cnpj',content_category:r.faixa});
+ track('Search',{search_string:'cnpj',content_category:r.faixa,content_name:'manchete_'+VAR});
  if(!btnRetry)$('resultado').focus({preventScroll:true});
 }
 
@@ -528,10 +536,10 @@ $('fl').addEventListener('submit',async e=>{
  if(c2&&!valido(c2)){$('e2').textContent='Esse CNPJ não é válido. Confira ou deixe em branco.';$('cnpj2').focus();return}
  $('e2').textContent='';const b=$('bl');b.disabled=true;b.textContent='Enviando…';
  const mesmo=atual&&atual.cnpj===c2;
- try{const resp=await fetch(`${CFG.api}/api/lead`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nome,whatsapp:zap,cnpj:c2||null,razao_social:mesmo?atual.razao:null,nota:mesmo?atual.nota:null,origem:location.search.slice(1)||null})});
+ try{const resp=await fetch(`${CFG.api}/api/lead`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nome,whatsapp:zap,cnpj:c2||null,razao_social:mesmo?atual.razao:null,nota:mesmo?atual.nota:null,origem:['v='+VAR,location.search.slice(1)].filter(Boolean).join('&')})});
   if(!resp.ok){const j=await resp.json().catch(()=>({}));throw new Error(j.detail||'')}}
  catch(err){b.disabled=false;b.textContent='Entrar na lista de espera';$('e2').textContent=err.message||'Não foi possível enviar agora. Tente de novo.';return}
- track('Lead');
+ track('Lead',{content_name:'manchete_'+VAR});
  $('fl').style.display='none';$('ok').classList.add('on');
  if(CFG.whatsapp){const t=encodeURIComponent(`Oi! Quero vigiar o CNPJ ${fmt(c2)}${mesmo?` (nota ${atual.nota})`:''}. Meu nome é ${nome}.`);location.href=`https://wa.me/${CFG.whatsapp}?text=${t}`}
 });

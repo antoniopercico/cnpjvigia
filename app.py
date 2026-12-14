@@ -279,6 +279,16 @@ def pagina():
     return FileResponse(SITE)
 
 
+@app.get("/privacidade", include_in_schema=False)
+def privacidade():
+    return FileResponse(os.path.join(os.path.dirname(SITE), "privacidade.html"))
+
+
+@app.get("/termos", include_in_schema=False)
+def termos():
+    return FileResponse(os.path.join(os.path.dirname(SITE), "termos.html"))
+
+
 @app.get("/favicon.ico", include_in_schema=False)
 def favicon():
     return FileResponse(os.path.join(os.path.dirname(SITE), "marca", "icone-32.png"), media_type="image/png")
