@@ -1,0 +1,33 @@
+# Sobe o CNPJ Vigia atrás do proxy do Coolify (Traefik), com HTTPS da Let's Encrypt.
+# Uso na VPS: sh deploy/subir-vps.sh
+services:
+  cnpjvigia:
+    build: ..
+    image: cnpjvigia:latest
+    container_name: cnpjvigia
+    restart: unless-stopped
+    volumes:
+      - cnpjvigia-data:/data
+    networks:
+      - coolify
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=coolify
+      - traefik.http.middlewares.cnpjvigia-https.redirectscheme.scheme=https
+      - traefik.http.routers.cnpjvigia-http.entryPoints=http
+      - traefik.http.routers.cnpjvigia-http.rule=Host(`cnpjvigia.com.br`) || Host(`www.cnpjvigia.com.br`)
+      - traefik.http.routers.cnpjvigia-http.middlewares=cnpjvigia-https
+      - traefik.http.routers.cnpjvigia-http.service=cnpjvigia
+      - traefik.http.routers.cnpjvigia.entryPoints=https
+      - traefik.http.routers.cnpjvigia.rule=Host(`cnpjvigia.com.br`) || Host(`www.cnpjvigia.com.br`)
+      - traefik.http.routers.cnpjvigia.tls=true
+      - traefik.http.routers.cnpjvigia.tls.certresolver=letsencrypt
+      - traefik.http.routers.cnpjvigia.service=cnpjvigia
+      - traefik.http.services.cnpjvigia.loadbalancer.server.port=8000
+
+networks:
+  coolify:
+    external: true
+
+volumes:
+  cnpjvigia-data:
