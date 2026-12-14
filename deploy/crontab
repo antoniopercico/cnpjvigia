@@ -1,0 +1,4 @@
+# Sanções (CEIS/CNEP): todo dia às 6h10
+10 6 * * * cd /opt/alerta-cnpj && venv/bin/python importar.py sancoes >> logs/sancoes.log 2>&1
+# PGFN: confere toda segunda às 3h20 se saiu trimestre novo (só importa quando muda)
+20 3 * * 1 cd /opt/alerta-cnpj && venv/bin/python importar.py pgfn >> logs/pgfn.log 2>&1

@@ -1,0 +1,5 @@
+# Troque pelo domínio escolhido. O Caddy emite o HTTPS sozinho.
+cnpjvigia.com.br, www.cnpjvigia.com.br {
+	encode gzip
+	reverse_proxy 127.0.0.1:8000
+}

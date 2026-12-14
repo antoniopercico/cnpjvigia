@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CNPJ Vigia | Consulte grátis a situação fiscal do seu CNPJ</title>
+<meta name="description" content="Consulte grátis os registros públicos da sua empresa na Receita, na PGFN e na CGU e veja quais pontos merecem atenção.">
+<link rel="icon" href="/marca/icone-32.png" sizes="32x32">
+<link rel="icon" href="/marca/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/marca/icone-180.png">
+<meta name="theme-color" content="#061E33">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cv-marinho:#061E33;--cv-marinho-2:#0C2A45;--cv-jade:#10B995;--cv-branco:#FFFFFF;--cv-glacial:#F4F7FA;--cv-glacial-2:#EAEFF4;--cv-menta:#E8FAF5;
+  --cv-titulo:#071D30;--cv-texto:#506176;--cv-borda:#E2E8F0;
+  --cv-regular:#047857;--cv-atencao:#B45309;--cv-irregular:#B91C1C;
+  --r:12px;--ease:cubic-bezier(.2,.7,.2,1);
+  color-scheme:light
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cv-branco);color:var(--cv-titulo);font:400 16px/1.5 Inter,system-ui,sans-serif;font-feature-settings:"cv11","ss01";overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+h1,h2,h3,h4{margin:0;color:inherit;font-weight:700;letter-spacing:-.03em}
+h1{font-size:36px;line-height:1.08}
+h2{font-size:30px;line-height:1.12}
+h3{font-size:19px;line-height:1.3;letter-spacing:-.015em}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.muted{color:var(--cv-texto)}
+.small{font-size:14px}
+.sec{padding:64px 0}
+.sec-head{max-width:720px;display:grid;gap:12px;margin-bottom:40px}
+.sec-head p{font-size:18px;color:var(--cv-texto)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;padding:0 28px;border:0;border-radius:var(--r);background:var(--cv-marinho);color:var(--cv-branco);font:600 17px Inter,system-ui,sans-serif;letter-spacing:-.01em;text-decoration:none;cursor:pointer;transition:background .2s var(--ease),transform .2s var(--ease)}
+.btn:hover{background:var(--cv-marinho-2)}
+.btn:active{transform:scale(.99)}
+.btn[disabled]{opacity:.65;cursor:progress}
+.btn.light{background:var(--cv-branco);color:var(--cv-marinho)}
+.btn.light:hover{background:var(--cv-glacial)}
+.btn.ghost{background:var(--cv-glacial);color:var(--cv-marinho)}
+.btn.ghost:hover{background:var(--cv-glacial-2)}
+.btn .arr{transition:transform .2s var(--ease)}.btn:hover .arr{transform:translateX(3px)}
+.link{font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
+:focus-visible{outline:3px solid var(--cv-jade);outline-offset:3px}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:8px}
+.input{position:relative}
+.input svg{position:absolute;left:18px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--cv-titulo);pointer-events:none}
+input{display:block;width:100%;min-height:56px;padding:0 18px;border:2px solid transparent;border-radius:var(--r);background:var(--cv-glacial);color:var(--cv-titulo);font:500 17px Inter,system-ui,sans-serif;letter-spacing:.01em;transition:border-color .2s,background .2s}
+.input input{padding-left:50px}
+input::placeholder{color:#8795A5}
+input:hover{background:var(--cv-glacial-2)}
+input:focus{outline:none;border-color:var(--cv-marinho);background:var(--cv-branco)}
+.field{margin-bottom:16px}
+.err{color:var(--cv-irregular);font-size:14px;font-weight:600;margin:-4px 0 14px}
+.err:empty{display:none}
+.ico{width:20px;height:20px;flex:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(min-width:640px){.btn.auto{width:auto}}
+@media(min-width:960px){
+  .wrap{padding:0 40px}
+  h1{font-size:64px;line-height:1.02;letter-spacing:-.035em}
+  h2{font-size:48px;line-height:1.05;letter-spacing:-.035em}
+  h3{font-size:21px}
+  .sec{padding:120px 0}.sec-head{margin-bottom:56px}.sec-head p{font-size:20px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+
+/* cabeçalho escuro */
+.top{background:var(--cv-marinho);color:var(--cv-branco);position:sticky;top:0;z-index:10}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;min-height:60px;gap:16px}
+.logo{display:flex}.top .marca{width:136px;height:auto;display:block}
+.top nav{display:flex;align-items:center;gap:8px}
+.top nav a{font-weight:500;font-size:15px;text-decoration:none;padding:8px 12px;border-radius:999px;transition:background .2s}
+.top nav a:hover{background:rgba(255,255,255,.1)}
+.top nav .pill{background:var(--cv-branco);color:var(--cv-marinho);font-weight:600}
+.top nav .pill:hover{background:var(--cv-glacial)}
+.top nav .hide-sm{display:none}
+@media(min-width:640px){.top nav .hide-sm{display:inline-flex}}
+@media(min-width:960px){.top .wrap{min-height:68px}.top .marca{width:160px}}
+
+/* primeira tela */
+.hero{padding:28px 0 56px}
+.hero .wrap{display:grid;gap:40px;align-items:center}
+.hero .lead{font-size:18px;line-height:1.5;color:var(--cv-texto);margin-top:14px;max-width:500px}
+.hero form{margin-top:28px;max-width:500px}
+.hero .nota{margin-top:14px;font-size:14px;color:var(--cv-texto);display:flex;gap:8px;align-items:center}
+.status{margin-top:12px;font-size:14px;color:var(--cv-texto)}
+.status:empty{display:none}
+@media(min-width:960px){
+  .hero{padding:88px 0 120px}
+  .hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:80px}
+  .hero .lead{font-size:20px;margin-top:20px}
+  .hero form{margin-top:36px}
+}
+
+/* vitrine de exemplo */
+.vitrine{position:relative;background:var(--cv-marinho);border-radius:24px;padding:28px;min-height:400px;overflow:hidden;display:grid;align-content:center;gap:16px;isolation:isolate}
+.vitrine::before{content:"";position:absolute;inset:auto -20% -45% auto;width:420px;height:420px;border-radius:50%;background:radial-gradient(closest-side,rgba(16,185,149,.32),transparent);z-index:-1}
+.vitrine .v-mark{position:absolute;right:-30px;top:-20px;width:220px;opacity:.06;z-index:-1}
+.v-card{background:var(--cv-branco);border-radius:16px;padding:20px;max-width:360px;box-shadow:0 20px 50px -20px rgba(0,0,0,.45)}
+.v-card .k{font-size:13px;color:var(--cv-texto);font-weight:500}
+.v-score{display:flex;align-items:baseline;gap:8px;margin-top:6px}
+.v-score b{font-size:56px;line-height:1;letter-spacing:-.04em}
+.v-score span{font-weight:600;color:var(--cv-regular)}
+.v-bar{height:6px;border-radius:99px;background:var(--cv-glacial-2);margin-top:14px;overflow:hidden}
+.v-bar i{display:block;height:100%;width:92%;background:var(--cv-jade);border-radius:99px}
+.v-rows{margin-top:14px;display:grid;gap:8px;font-size:14px}
+.v-rows div{display:flex;justify-content:space-between;gap:12px}
+.v-rows em{font-style:normal;font-weight:600}
+.v-toast{justify-self:end;display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-radius:16px;padding:14px 16px;max-width:330px;box-shadow:0 20px 50px -20px rgba(0,0,0,.5)}
+.v-toast .av{width:36px;height:36px;border-radius:10px;background:var(--cv-marinho);display:grid;place-items:center;flex:none}
+.v-toast .av svg{width:24px}
+.v-toast p{font-size:14px;line-height:1.4}.v-toast p b{display:flex;justify-content:space-between;gap:8px;font-size:13px}
+.v-toast p b small{font-weight:500;color:var(--cv-texto)}
+.v-tag{position:absolute;left:28px;bottom:20px;font-size:12px;color:rgba(255,255,255,.55);letter-spacing:.02em}
+@media(min-width:960px){.vitrine{min-height:560px;padding:48px}.v-toast{margin-right:-8px}}
+
+/* resultado */
+.result{display:none;padding:8px 0 80px;scroll-margin-top:72px}
+.result.on{display:block}
+.result .inner{max-width:800px;margin:0 auto;display:grid;gap:20px}
+.r-head{display:grid;gap:6px;padding:8px 0}
+.r-head h2{font-size:28px}
+.r-head p{font-size:15px;color:var(--cv-texto)}
+.panel{background:var(--cv-glacial);border-radius:20px;padding:24px}
+.panel.white{background:var(--cv-branco);border:1px solid var(--cv-borda)}
+.eyebrow{font-size:14px;font-weight:600;color:var(--cv-texto);margin-bottom:16px}
+.saude{display:flex;gap:24px;align-items:center}
+.ring{position:relative;width:104px;height:104px;flex:none}
+.ring svg{width:104px;height:104px;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:34px;font-weight:700;letter-spacing:-.04em;line-height:1}
+.faixa{display:flex;align-items:center;gap:8px;font-size:20px;font-weight:700;letter-spacing:-.02em;line-height:1.25}
+.st-regular{color:var(--cv-regular)}.st-atencao{color:var(--cv-atencao)}.st-irregular{color:var(--cv-irregular)}.st-indisp{color:var(--cv-texto)}
+.how-calc{margin-top:20px;border-top:1px solid var(--cv-glacial-2);padding-top:6px}
+details>summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none}
+details>summary::-webkit-details-marker{display:none}
+details>summary::after{content:"";width:10px;height:10px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s var(--ease);flex:none}
+details[open]>summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
+.how-calc ul,.det ul{margin:4px 0 8px;padding-left:20px;color:var(--cv-texto);font-size:15px}
+.how-calc li,.det li{margin:6px 0}
+.lista{background:var(--cv-branco);border:1px solid var(--cv-borda);border-radius:20px;overflow:hidden}
+.pend{padding:22px 24px;border-top:1px solid var(--cv-borda)}
+.pend:first-child{border-top:0}
+.pend .t{display:flex;gap:12px;align-items:flex-start}
+.pend .t svg{margin-top:2px}
+.pend .t b{font-size:17px;letter-spacing:-.01em}
+.chip{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:600;vertical-align:2px}
+.chip.irregular{background:#FDECEC;color:var(--cv-irregular)}.chip.atencao{background:#FEF3E2;color:var(--cv-atencao)}
+.pend .desc{color:var(--cv-texto);margin:6px 0 0 32px}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:14px 0 0 32px;font-size:14px}
+.meta dt{color:var(--cv-texto)}.meta dd{margin:0;font-weight:600}
+.meta dd.val{font-size:17px;letter-spacing:-.01em}
+.passo{margin:14px 0 0 32px;display:flex;gap:10px;align-items:flex-start;font-size:15px;background:var(--cv-glacial);border-radius:12px;padding:12px 14px}
+.passo svg{margin-top:2px;color:var(--cv-marinho)}
+.passo strong{font-weight:600}
+.okbox{background:var(--cv-menta);border-radius:20px;padding:24px;display:flex;gap:14px}
+.okbox p:first-child{font-weight:700;color:var(--cv-regular);font-size:17px}
+.okbox p+p{margin-top:4px;font-size:15px}
+.indisp{display:flex;gap:12px;align-items:flex-start;padding:22px 24px;border-top:1px solid var(--cv-borda)}
+.indisp:first-child{border-top:0}
+.indisp .btn{margin-top:14px;min-height:44px;padding:0 18px;font-size:15px}
+.duo{display:grid;gap:20px}
+.linha{display:flex;gap:12px;align-items:flex-start}
+.linha p+p{color:var(--cv-texto);font-size:15px;margin-top:4px}
+.dados{display:grid;gap:14px;margin:0}
+.dados div{display:grid;gap:2px}
+.dados dt{font-size:13px;color:var(--cv-texto)}.dados dd{margin:0;font-weight:600}
+.det{margin-top:16px;border-top:1px solid var(--cv-glacial-2);padding-top:4px}
+.det h4{font-size:15px;margin-top:10px;letter-spacing:-.01em}
+.bases{font-size:14px;color:var(--cv-texto);display:grid;gap:6px;padding:0 4px}
+.bases b{color:var(--cv-titulo);font-weight:600}
+.reforma{border-left:3px solid var(--cv-jade);padding:4px 0 4px 18px;font-size:15px;color:var(--cv-texto)}
+.reforma strong{display:block;margin-bottom:4px;color:var(--cv-titulo)}
+.cta-box{background:var(--cv-marinho);color:var(--cv-branco);border-radius:20px;padding:28px;display:grid;gap:14px}
+.cta-box p{color:#C3CFDA}
+@media(min-width:640px){.dados{grid-template-columns:1fr 1fr}.dados .full{grid-column:1/-1}}
+@media(min-width:960px){.r-head h2{font-size:36px}.panel,.cta-box{padding:32px}.duo{grid-template-columns:1fr 1fr}.result{padding-bottom:120px}}
+
+/* riscos */
+.riscos{display:grid;gap:0;border-top:1px solid var(--cv-borda)}
+.riscos article{padding:28px 0;border-bottom:1px solid var(--cv-borda);display:grid;gap:8px}
+.riscos .n{font-size:14px;font-weight:600;color:var(--cv-texto);font-variant-numeric:tabular-nums}
+.riscos p{color:var(--cv-texto)}
+@media(min-width:760px){.riscos{grid-template-columns:1fr 1fr;column-gap:48px}}
+@media(min-width:1100px){.riscos{grid-template-columns:repeat(4,1fr);column-gap:40px;border-top:0}.riscos article{border-bottom:0;border-top:1px solid var(--cv-titulo);padding-top:24px}}
+
+/* cobertura */
+.cober{display:grid;gap:20px}
+.tile{border-radius:24px;padding:32px;display:grid;align-content:start;gap:12px}
+.tile.claro{background:var(--cv-glacial)}
+.tile.escuro{background:var(--cv-marinho);color:var(--cv-branco)}
+.tile .k{font-size:14px;font-weight:600;color:var(--cv-texto)}
+.tile.escuro .k{color:var(--cv-jade)}
+.tile ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:14px}
+.tile li{display:flex;gap:12px;align-items:flex-start;font-size:16px}
+.tile li svg{margin-top:2px;color:var(--cv-regular)}
+.tile.escuro li{color:#DCE4EB}.tile.escuro li svg{color:var(--cv-jade)}
+.escopo{margin-top:24px;font-size:14px;color:var(--cv-texto);max-width:720px}
+@media(min-width:860px){.cober{grid-template-columns:1fr 1fr}.tile{padding:48px;min-height:420px}}
+
+/* passos */
+.steps{display:grid;gap:40px}
+.steps article{display:grid;gap:10px}
+.steps svg{width:44px;height:44px;color:var(--cv-marinho);margin-bottom:8px}
+.steps p{color:var(--cv-texto)}
+.steps .n{font-size:14px;font-weight:600;color:var(--cv-texto)}
+@media(min-width:860px){.steps{grid-template-columns:repeat(3,1fr);gap:48px}}
+
+/* plano */
+.plano{background:var(--cv-marinho);color:var(--cv-branco)}
+.plano .wrap{display:grid;gap:40px;align-items:start}
+.plano .k{font-size:14px;font-weight:600;color:var(--cv-jade)}
+.plano .preco{font-size:56px;font-weight:700;line-height:1;letter-spacing:-.04em;margin-top:20px}
+.plano .preco small{font-size:20px;font-weight:500;letter-spacing:-.01em;color:#C3CFDA}
+.plano .sub{margin-top:16px;color:#C3CFDA;font-size:17px;max-width:460px}
+.plano ul{margin:28px 0 0;padding:28px 0 0;border-top:1px solid rgba(255,255,255,.14);list-style:none;display:grid;gap:14px;color:#DCE4EB}
+.plano li{display:flex;gap:12px}.plano li svg{color:var(--cv-jade);margin-top:2px}
+.form-box{background:var(--cv-branco);color:var(--cv-titulo);border-radius:24px;padding:28px}
+.form-box h3{font-size:24px;letter-spacing:-.025em}
+.okmsg{display:none;background:var(--cv-menta);color:var(--cv-regular);border-radius:12px;padding:16px;font-weight:600;gap:10px;align-items:flex-start}
+.okmsg.on{display:flex}
+@media(min-width:960px){.plano .wrap{grid-template-columns:1fr 1fr;gap:96px;align-items:center}.plano .preco{font-size:80px}.form-box{padding:40px}}
+
+/* perguntas */
+.faq-grid{display:grid;gap:32px}
+.faq details{border-bottom:1px solid var(--cv-borda);padding:8px 0}
+.faq details:first-child{border-top:1px solid var(--cv-borda)}
+.faq summary{font-size:18px;min-height:64px;letter-spacing:-.01em}
+.faq details p{color:var(--cv-texto);margin:0 0 16px;max-width:64ch}
+@media(min-width:960px){.faq-grid{grid-template-columns:1fr 1.6fr;gap:80px}.faq summary{font-size:20px}}
+
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-top:1px solid var(--cv-borda);transform:translateY(110%);transition:transform .3s var(--ease)}
+.barra.on{transform:none}
+@media(min-width:960px){.barra{display:none}}
+footer{background:var(--cv-marinho);color:#AEBBC8;padding:64px 0 40px;font-size:14px}
+footer .marca{width:150px;display:block}
+footer .cols{display:grid;gap:32px;margin-top:40px}
+footer h4{color:var(--cv-branco);font-size:15px;margin-bottom:12px;letter-spacing:0}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+footer a{text-decoration:none}footer a:hover{color:var(--cv-branco)}
+footer .legal{margin-top:48px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);display:grid;gap:6px}
+@media(min-width:760px){footer .cols{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="m7.5 12.5 3 3 6-6.5"/></symbol>
+ <symbol id="i-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4.5M12 17.2v.1"/></symbol>
+ <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.2 2.5h7.6l5.7 5.7v7.6l-5.7 5.7H8.2l-5.7-5.7V8.2Z"/><path d="M12 7.5v5.5M12 16.6v.1"/></symbol>
+ <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5.5M12 7.6v.1"/></symbol>
+ <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+ <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+ <symbol id="i-building" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16M15 9h4a1 1 0 0 1 1 1v11M3 21h18M8 8h3M8 12h3M8 16h3"/></symbol>
+ <symbol id="s-sign" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h10l6 6v18H9z"/><path d="M19 4v6h6M13 17h8M13 21h5"/><path d="m4 26 4-1 9-9-3-3-9 9z"/></symbol>
+ <symbol id="s-eye" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16s5-9 13-9 13 9 13 9-5 9-13 9S3 16 3 16Z"/><circle cx="16" cy="16" r="4.5"/></symbol>
+ <symbol id="s-bell" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22V14a8 8 0 0 1 16 0v8l2 3H6z"/><path d="M13 27.5a3 3 0 0 0 6 0"/></symbol>
+</svg>
+
+<header class="top"><div class="wrap">
+<a class="logo" href="/" aria-label="CNPJ Vigia, página inicial"><svg class="marca" role="img" aria-label="CNPJ Vigia" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1210 242"><g transform="translate(-166 -307)"><path fill="#FFFFFF" fill-rule="evenodd" d="M168 328 Q164 314 184 314 H246 Q268 314 278 335 L341 457 453 382 400 494 Q395 506 381 516 L344 543 Q328 554 312 543 L274 517 Q262 509 255 495 Z M621 390 L605 397 C589 362 532 375 532 418 C532 461 588 473 605 438 L621 445 C597 494 515 479 515 418 C515 357 596 341 621 390Z M634 472V363H650L710 443V363H727V472H711L651 392V472Z M747 472V363H789C840 363 840 431 789 431H764V472Z M764 379V415H788C816 415 816 379 788 379Z M820 444L837 441C840 465 871 463 871 438V363H888V438C888 482 828 487 820 444Z M926 363H956L986 440L1015 363H1045L1000 472H971Z M1054 363H1082V472H1054Z M1203 382L1182 398C1164 375 1123 384 1123 418C1123 447 1153 457 1177 444V431H1154V410H1205V457C1167 491 1095 473 1095 418C1095 361 1166 342 1203 382Z M1222 363H1250V472H1222Z M1257 472L1301 363H1331L1376 472H1346L1337 449H1295L1286 472Z M1303 427H1329L1316 393Z"/><path fill="#10B995" d="M337 404 L374 329 Q385 308 410 308 H481 Q488 308 485 314 L453 382 H418 Q414 382 409 384 L346 412 Q332 417 337 404Z"/></g></svg></a>
+<nav aria-label="Principal"><a class="hide-sm" href="#como">Como funciona</a><a class="hide-sm" href="#espera">Plano</a><a class="pill" href="#consulta">Consultar</a></nav>
+</div></header>
+
+<main>
+<section class="hero" id="consulta"><div class="wrap">
+<div>
+<h1>Como está a situação fiscal do seu CNPJ?</h1>
+<p class="lead">Consulte grátis os registros públicos da sua empresa e veja quais pontos merecem atenção.</p>
+<form id="fc" novalidate>
+<label for="cnpj">CNPJ da empresa</label>
+<div class="input field"><svg aria-hidden="true"><use href="#i-building"/></svg><input id="cnpj" name="cnpj" inputmode="numeric" autocomplete="off" placeholder="00.000.000/0000-00" maxlength="18" aria-describedby="e1"></div>
+<p class="err" id="e1" role="alert"></p>
+<button class="btn" type="submit" id="bc"><span>Consultar meu CNPJ grátis</span></button>
+<p class="nota"><svg class="ico" aria-hidden="true" style="width:16px;height:16px"><use href="#i-lock"/></svg><span>Sem senha do gov.br ou certificado digital para esta consulta.</span></p>
+<p class="status" id="st" aria-live="polite"></p>
+</form>
+</div>
+<div class="vitrine" aria-label="Exemplo ilustrativo do resultado e de um aviso" role="img">
+<svg class="v-mark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 242"><g transform="translate(-166 -307)"><path fill="#FFFFFF" fill-rule="evenodd" d="M168 328 Q164 314 184 314 H246 Q268 314 278 335 L341 457 453 382 400 494 Q395 506 381 516 L344 543 Q328 554 312 543 L274 517 Q262 509 255 495 Z "/><path fill="#FFFFFF" d="M337 404 L374 329 Q385 308 410 308 H481 Q488 308 485 314 L453 382 H418 Q414 382 409 384 L346 412 Q332 417 337 404Z"/></g></svg>
+<div class="v-card" aria-hidden="true">
+<p class="k">Saúde fiscal</p>
+<div class="v-score"><b>92</b><span>de 100 · Em ordem</span></div>
+<div class="v-bar"><i></i></div>
+<div class="v-rows"><div><span class="muted">Dívida ativa da União</span><em>Nada consta</em></div><div><span class="muted">Sanções federais</span><em>Nada consta</em></div><div><span class="muted">Cadastro na Receita</span><em>Ativo</em></div></div>
+</div>
+<div class="v-toast" aria-hidden="true"><div class="av"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 242"><g transform="translate(-166 -307)"><path fill="#FFFFFF" fill-rule="evenodd" d="M168 328 Q164 314 184 314 H246 Q268 314 278 335 L341 457 453 382 400 494 Q395 506 381 516 L344 543 Q328 554 312 543 L274 517 Q262 509 255 495 Z "/><path fill="#10B995" d="M337 404 L374 329 Q385 308 410 308 H481 Q488 308 485 314 L453 382 H418 Q414 382 409 384 L346 412 Q332 417 337 404Z"/></g></svg></div><p><b>CNPJ Vigia <small>agora</small></b>Nova mensagem na caixa postal do e-CAC. Ela conta como lida em 15 dias.</p></div>
+<p class="v-tag" aria-hidden="true">Exemplo ilustrativo</p>
+</div>
+</div></section>
+
+<section class="result" id="resultado" aria-live="polite" tabindex="-1"><div class="wrap"><div class="inner" id="rbody"></div></div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+<div class="sec-head"><h2>O que pega o empresário de surpresa</h2><p>Nada disso aparece no extrato do banco até ser tarde.</p></div>
+<div class="riscos">
+<article><span class="n">01</span><h3>A conta bloqueada numa segunda-feira</h3><p>A guia esquecida virou dívida ativa e foi para execução fiscal. O primeiro aviso é o Pix do fornecedor voltando.</p></article>
+<article><span class="n">02</span><h3>A certidão negativa não sai</h3><p>Uma inscrição em cobrança basta para travar a certidão. Sem ela, você perde licitação, crédito e o cliente que exige certidão.</p></article>
+<article><span class="n">03</span><h3>O prazo correu sem você ler</h3><p>A intimação chegou na caixa postal do e-CAC. Depois de 15 dias ela conta como lida, mesmo fechada, e o prazo de defesa começa a correr.</p></article>
+<article><span class="n">04</span><h3>A guia se perdeu no caminho</h3><p>O contador mandou, ela ficou no meio da conversa do WhatsApp e ninguém conferiu. Quem paga a multa e os juros é você.</p></article>
+</div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+<div class="sec-head"><h2>A consulta mostra o passado. O monitoramento mostra o que está chegando.</h2><p>As bases públicas têm atraso. O monitoramento olha os canais oficiais da sua empresa, com a sua autorização.</p></div>
+<div class="cober">
+<div class="tile claro"><p class="k">Consulta grátis</p><h3>Um retrato das bases públicas</h3>
+<ul>
+<li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Situação do CNPJ, regime e sócios na Receita Federal</span></li>
+<li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Dívida ativa da União e do FGTS, pela base que a PGFN publica a cada trimestre</span></li>
+<li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Sanções federais nos cadastros CEIS e CNEP</span></li>
+</ul>
+<a class="link" href="#consulta" style="margin-top:12px">Consultar meu CNPJ grátis</a></div>
+<div class="tile escuro"><p class="k">Monitoramento autorizado</p><h3>Um vigia todo dia nos canais oficiais</h3>
+<ul>
+<li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Mensagens e intimações da caixa postal do e-CAC, antes do prazo de 15 dias</span></li>
+<li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Débitos em aberto antes de virarem dívida ativa</span></li>
+<li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Inscrições novas na PGFN sem esperar a base trimestral</span></li>
+<li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Aviso no WhatsApp com o que apareceu e o próximo passo</span></li>
+</ul>
+<a class="link" href="#espera" style="margin-top:12px;color:#fff">Entrar na lista de espera</a></div>
+</div>
+<p class="escopo">Escopo federal. Pendências com o estado (inscrição estadual, ICMS) e com a prefeitura (ISS) não entram nesta versão.</p>
+</div></section>
+
+<section class="sec" id="como" style="padding-top:0;scroll-margin-top:72px"><div class="wrap">
+<div class="sec-head"><h2>Como funciona o monitoramento</h2></div>
+<div class="steps">
+<article><svg aria-hidden="true"><use href="#s-sign"/></svg><span class="n">01</span><h3>Você autoriza uma vez</h3><p>Por procuração eletrônica no e-CAC, o canal oficial da Receita. Sem passar senha para ninguém, e dá para cancelar quando quiser.</p></article>
+<article><svg aria-hidden="true"><use href="#s-eye"/></svg><span class="n">02</span><h3>A gente confere todo dia</h3><p>Caixa postal, débitos e dívida ativa da União, pelos serviços oficiais da Receita e da PGFN.</p></article>
+<article><svg aria-hidden="true"><use href="#s-bell"/></svg><span class="n">03</span><h3>Você recebe o aviso antes</h3><p>Mensagem no WhatsApp com o que apareceu, o prazo e o que fazer. Uma vez por mês, um resumo da situação.</p></article>
+</div>
+</div></section>
+
+<section class="sec plano" id="espera" style="scroll-margin-top:60px"><div class="wrap">
+<div>
+<p class="k">Pré-lançamento · Plano previsto</p>
+<p class="preco">R$ 39<small> /mês</small></p>
+<p class="sub">Quem entra na lista de espera agora garante o preço de lançamento. Ainda não cobramos nada.</p>
+<ul>
+<li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Monitoramento diário de um CNPJ</span></li>
+<li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Avisos no WhatsApp com o próximo passo</span></li>
+<li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Resumo mensal para você e para o seu contador</span></li>
+</ul>
+</div>
+<div class="form-box">
+<h3>Entrar na lista de espera</h3>
+<p class="muted" style="margin:8px 0 24px" id="lead-ctx">Avisamos pelo WhatsApp quando abrir a sua vaga.</p>
+<form id="fl" novalidate>
+<div class="field"><label for="nome">Seu nome</label><input id="nome" autocomplete="name"></div>
+<div class="field"><label for="zap">WhatsApp com DDD</label><input id="zap" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000"></div>
+<div class="field"><label for="cnpj2">CNPJ que você quer vigiar <span class="muted" style="font-weight:400">(opcional)</span></label><input id="cnpj2" inputmode="numeric" autocomplete="off" placeholder="00.000.000/0000-00" maxlength="18"></div>
+<p class="err" id="e2" role="alert"></p>
+<button class="btn" type="submit" id="bl">Entrar na lista de espera</button>
+<p class="muted small" style="margin-top:12px">Não pedimos senha do gov.br nem certificado. Você fala com a gente antes de qualquer cobrança.</p>
+</form>
+<p class="okmsg" id="ok" role="status"><svg class="ico" aria-hidden="true"><use href="#i-ok"/></svg><span>Pronto. Você está na lista de espera e vamos falar com você no WhatsApp.</span></p>
+</div>
+</div></section>
+
+<section class="sec faq"><div class="wrap faq-grid">
+<h2>Perguntas frequentes</h2>
+<div>
+<details><summary>A nota de saúde fiscal é uma certidão?</summary><p>Não. É um indicador próprio do CNPJ Vigia, calculado a partir das bases públicas. A certidão oficial é emitida pela Receita e pela PGFN.</p></details>
+<details><summary>Isso substitui o meu contador?</summary><p>Não. É uma segunda checagem. O contador continua cuidando das obrigações; o aviso garante que nada passe sem você saber.</p></details>
+<details><summary>De onde vêm os dados?</summary><p>Do cadastro do CNPJ na Receita Federal, da dívida ativa da União e do FGTS que a PGFN publica a cada trimestre e dos cadastros de sanções da CGU (CEIS e CNEP). Cada resultado mostra a data de atualização da base.</p></details>
+<details><summary>Por que uma dívida recente pode não aparecer?</summary><p>A PGFN publica a base aberta uma vez por trimestre. Uma inscrição feita depois da última publicação só aparece no monitoramento, que consulta os serviços oficiais diretamente.</p></details>
+<details><summary>Vocês pedem minha senha?</summary><p>Nunca. O monitoramento usa procuração eletrônica no e-CAC, e você pode cancelar quando quiser.</p></details>
+<details><summary>Quando começa?</summary><p>Estamos abrindo aos poucos para quem está na lista de espera. O convite chega pelo WhatsApp.</p></details>
+</div>
+</div></section>
+</main>
+<div class="barra" id="barra"><a class="btn" href="#consulta">Consultar meu CNPJ grátis</a></div>
+
+<footer><div class="wrap">
+<svg class="marca" role="img" aria-label="CNPJ Vigia" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1210 242"><g transform="translate(-166 -307)"><path fill="#FFFFFF" fill-rule="evenodd" d="M168 328 Q164 314 184 314 H246 Q268 314 278 335 L341 457 453 382 400 494 Q395 506 381 516 L344 543 Q328 554 312 543 L274 517 Q262 509 255 495 Z M621 390 L605 397 C589 362 532 375 532 418 C532 461 588 473 605 438 L621 445 C597 494 515 479 515 418 C515 357 596 341 621 390Z M634 472V363H650L710 443V363H727V472H711L651 392V472Z M747 472V363H789C840 363 840 431 789 431H764V472Z M764 379V415H788C816 415 816 379 788 379Z M820 444L837 441C840 465 871 463 871 438V363H888V438C888 482 828 487 820 444Z M926 363H956L986 440L1015 363H1045L1000 472H971Z M1054 363H1082V472H1054Z M1203 382L1182 398C1164 375 1123 384 1123 418C1123 447 1153 457 1177 444V431H1154V410H1205V457C1167 491 1095 473 1095 418C1095 361 1166 342 1203 382Z M1222 363H1250V472H1222Z M1257 472L1301 363H1331L1376 472H1346L1337 449H1295L1286 472Z M1303 427H1329L1316 393Z"/><path fill="#10B995" d="M337 404 L374 329 Q385 308 410 308 H481 Q488 308 485 314 L453 382 H418 Q414 382 409 384 L346 412 Q332 417 337 404Z"/></g></svg>
+<div class="cols">
+<div><h4>Produto</h4><ul><li><a href="#consulta">Consulta grátis</a></li><li><a href="#como">Monitoramento</a></li><li><a href="#espera">Lista de espera</a></li></ul></div>
+<div><h4>Fontes públicas</h4><ul><li>Receita Federal, cadastro do CNPJ</li><li>PGFN, dívida ativa da União e do FGTS</li><li>CGU, cadastros CEIS e CNEP</li></ul></div>
+<div><h4>Sobre a nota</h4><p>A nota de saúde fiscal é um indicador do CNPJ Vigia calculado a partir das bases públicas. Não é uma certidão.</p></div>
+</div>
+<div class="legal"><p>© 2026 CNPJ Vigia. Escopo federal.</p></div>
+</div></footer>
+
+<script>
+{
+// Configure antes de publicar. A API é servida no mesmo domínio (/api/...).
+const CFG={api:'',whatsapp:'',pixel:''};
+
+const $=id=>document.getElementById(id);
+const so=d=>String(d||'').replace(/\D/g,'');
+const fmt=v=>{const d=so(v).slice(0,14);return d.replace(/^(\d{2})(\d)/,'$1.$2').replace(/^(\d{2})\.(\d{3})(\d)/,'$1.$2.$3').replace(/\.(\d{3})(\d)/,'.$1/$2').replace(/(\d{4})(\d)/,'$1-$2')};
+const valido=c=>{if(c.length!==14||/^(\d)\1+$/.test(c))return false;const dv=n=>{let s=0,p=n-7;for(let i=0;i<n;i++){s+=+c[i]*p--;if(p<2)p=9}const r=s%11;return r<2?0:11-r};return dv(12)==+c[12]&&dv(13)==+c[13]};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dataBR=s=>{if(!s)return'não informado';s=String(s);if(/^\d{8}$/.test(s))s=`${s.slice(0,4)}-${s.slice(4,6)}-${s.slice(6,8)}`;return s.slice(0,10).split('-').reverse().join('/')};
+const dataHora=s=>s?`${dataBR(s)} às ${String(s).slice(11,16)}`:'agora';
+const brl=v=>Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const tri=t=>{const m=/^(\d{4})_trimestre_0?(\d)/.exec(t||'');return m?`${m[2]}º trimestre de ${m[1]}`:'última base publicada'};
+const GRUPO={geral:'Tributos federais',previdenciaria:'Previdência',fgts:'FGTS'};
+const FAIXA={em_ordem:['Em ordem','regular','i-ok'],atencao:['Atenção','atencao','i-warn'],risco:['Risco alto','irregular','i-alert']};
+const COR={regular:'#047857',atencao:'#B45309',irregular:'#B91C1C'};
+const icon=(id,cls='')=>`<svg class="ico ${cls}" aria-hidden="true"><use href="#${id}"/></svg>`;
+let atual=null,ultimo=null;
+
+if(CFG.pixel){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',CFG.pixel);fbq('track','PageView')}
+const track=(ev,p)=>{try{window.fbq&&fbq('track',ev,p)}catch(e){}};
+
+function atualizacao(fonte,f){
+ if(/^PGFN/.test(fonte))return`Base do ${tri(f.pgfn.base)}`;
+ if(/^CGU/.test(fonte))return`Atualizada em ${dataBR(f.sancoes.base)}`;
+ return`Consultada em ${dataHora(f.receita.atualizado)}`;
+}
+const indisponivel=nome=>`<div class="indisp">${icon('i-info','st-indisp')}<div><p style="font-weight:600">${esc(nome)}: consulta indisponível</p><p class="muted small" style="margin-top:2px">A base não respondeu agora. O restante do resultado vale normalmente.</p><button class="btn ghost auto" type="button" data-retry>Tentar de novo</button></div></div>`;
+
+const esqueleto=()=>`<style>.sk{background:linear-gradient(90deg,#EAEFF4 25%,#F4F7FA 50%,#EAEFF4 75%);background-size:200% 100%;animation:sk 1.2s infinite linear;border-radius:12px}@keyframes sk{to{background-position:-200% 0}}</style>
+<div class="r-head"><div class="sk" style="height:34px;width:70%"></div><div class="sk" style="height:16px;width:45%;margin-top:6px"></div></div>
+<div class="sk" style="height:190px;border-radius:20px"></div><div class="sk" style="height:240px;border-radius:20px"></div>`;
+
+function render(r){
+ const e=r.empresa,f=r.fontes,[faixaNome,faixaCls,faixaIco]=FAIXA[r.faixa];
+ const pct=Math.max(0,Math.min(100,r.nota)),C=2*Math.PI*44;
+ let h=`<div class="r-head"><h2>${esc(e?.razao_social||'Resultado da consulta')}</h2><p>CNPJ ${fmt(r.cnpj)} · Consulta feita em ${dataHora(r.consultado_em)}</p></div>`;
+
+ h+=`<div class="panel"><p class="eyebrow">Saúde fiscal</p>
+<div class="saude"><div class="ring" role="img" aria-label="${pct} de 100, ${faixaNome}"><svg viewBox="0 0 104 104"><circle cx="52" cy="52" r="44" fill="none" stroke="#E2E8F0" stroke-width="8"/><circle cx="52" cy="52" r="44" fill="none" stroke="${COR[faixaCls]}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${(C*pct/100).toFixed(1)} ${C.toFixed(1)}"/></svg><b>${pct}</b></div>
+<div><p class="faixa st-${faixaCls}">${icon(faixaIco)}${pct} de 100 · ${faixaNome}</p><p class="muted small" style="margin-top:6px">Indicador próprio do CNPJ Vigia${r.parcial?', calculado com as bases que responderam':''}. Não é uma certidão.</p></div></div>
+<details class="how-calc"><summary>Como a nota é calculada</summary><ul>
+<li>Começa em 100 e perde pontos a cada pendência encontrada.</li>
+<li>CNPJ fora da situação ativa: menos 60.</li>
+<li>Dívida ativa em cobrança: menos 35, e mais 10 se já estiver na Justiça.</li>
+<li>Sanção federal vigente: menos 30.</li>
+<li>Dívida suspensa ou parcelada, corresponsabilidade, dívida de outro estabelecimento ou saída recente do Simples: menos 10 cada.</li>
+<li>De 80 a 100: em ordem. De 50 a 79: atenção. Abaixo de 50: risco alto.</li>
+</ul></details></div>`;
+
+ const n=r.achados.length;
+ h+=`<div><p class="eyebrow" style="margin-left:4px">${n?`${n} ${n>1?'pendências encontradas':'pendência encontrada'}`:'Pendências'}</p>`;
+ let rows='';
+ if(n){
+  rows+=r.achados.map(a=>{const at=a.nivel==='atencao';return`<div class="pend">
+<p class="t">${icon(at?'i-warn':'i-alert',at?'st-atencao':'st-irregular')}<span><b>${esc(a.titulo)}</b><span class="chip ${at?'atencao':'irregular'}">${at?'Atenção':'Irregular'}</span></span></p>
+<p class="desc">${esc(a.texto)}</p>
+<dl class="meta">${a.valor!=null?`<dt>Valor</dt><dd class="val">${brl(a.valor)}</dd>`:''}<dt>Fonte</dt><dd>${esc(a.fonte)}</dd><dt>Atualização</dt><dd>${esc(atualizacao(a.fonte,f))}</dd></dl>
+<div class="passo">${icon('i-arrow')}<span><strong>Próximo passo:</strong> ${esc(a.acao)}</span></div></div>`}).join('');
+ }
+ if(!f.pgfn.ok)rows+=indisponivel('Dívida ativa (PGFN)');
+ if(!f.sancoes.ok)rows+=indisponivel('Sanções federais (CGU)');
+ if(!n){
+  const vistas=[f.pgfn.ok&&'dívida ativa da União e do FGTS',f.sancoes.ok&&'sanções federais',f.receita.ok&&'cadastro na Receita'].filter(Boolean);
+  h+=`<div class="okbox">${icon('i-ok','st-regular')}<div><p>Nenhuma pendência encontrada</p><p>Nada consta em: ${esc(vistas.join(', '))}. Isso vale para as bases públicas, com as datas abaixo.</p></div></div>`;
+  if(rows)h+=`<div class="lista" style="margin-top:12px">${rows}</div>`;
+ }else h+=`<div class="lista">${rows}</div>`;
+ h+=`</div>`;
+
+ h+=`<div class="duo">`;
+ h+=`<div class="panel"><p class="eyebrow">Situação cadastral</p>`;
+ if(!f.receita.ok||!e){h+=`<div class="lista">${indisponivel('Cadastro na Receita Federal')}</div>`}
+ else{const sit=(e.descricao_situacao_cadastral||'').toUpperCase(),ativo=sit==='ATIVA';
+  h+=`<div class="linha">${icon(ativo?'i-ok':'i-alert',ativo?'st-regular':'st-irregular')}<div><p style="font-weight:700;font-size:17px">${ativo?'CNPJ ativo na Receita Federal':`CNPJ ${esc(sit.toLowerCase())} na Receita Federal`}</p><p>${ativo?'Isso mostra só o cadastro. Débitos e dívidas aparecem nas pendências.':`Situação desde ${esc(dataBR(e.data_situacao_cadastral))}.`}</p></div></div>`}
+ h+=`</div>`;
+ h+=`<div class="panel"><p class="eyebrow">Datas desta consulta</p><div class="bases">
+<p><b>Consulta:</b> ${dataHora(r.consultado_em)}</p>
+<p><b>Receita Federal:</b> ${f.receita.ok?`dados de ${dataHora(f.receita.atualizado)}`:'indisponível'}</p>
+<p><b>PGFN:</b> ${f.pgfn.ok?`base do ${tri(f.pgfn.base)}, publicada a cada trimestre`:'indisponível'}</p>
+<p><b>CGU:</b> ${f.sancoes.ok?`base atualizada em ${dataBR(f.sancoes.base)}`:'indisponível'}</p></div></div>`;
+ h+=`</div>`;
+
+ if(e){
+  const reg=e.opcao_pelo_mei?'MEI':e.opcao_pelo_simples?'Simples Nacional':'Fora do Simples';
+  const d=r.dividas,lin=(x,lab)=>`<li>${esc(GRUPO[x.grupo]||x.grupo)}${lab}: ${x.inscricoes} inscrição(ões), ${brl(x.valor)}${x.ajuizadas?`, ${x.ajuizadas} na Justiça`:''}</li>`;
+  const dv=d?[...d.principal.map(x=>lin(x,'')),...d.corresponsavel.map(x=>lin(x,' (corresponsável)')),...d.filiais.map(x=>lin(x,` (estabelecimento ${fmt(x.cnpj)})`))]:null;
+  h+=`<div class="panel white"><p class="eyebrow">Dados da empresa</p><dl class="dados">
+<div class="full"><dt>Razão social</dt><dd>${esc(e.razao_social)}</dd></div>
+<div><dt>Regime</dt><dd>${esc(reg)}</dd></div>
+<div><dt>Abertura</dt><dd>${esc(dataBR(e.data_inicio_atividade))}</dd></div>
+<div class="full"><dt>Atividade principal</dt><dd>${esc(e.cnae_fiscal_descricao||'não informado')}</dd></div>
+${e.municipio?`<div><dt>Cidade</dt><dd>${esc(e.municipio)}${e.uf?' / '+esc(e.uf):''}</dd></div>`:''}
+</dl>
+<details class="det"><summary>Sócios, dívidas e sanções em detalhe</summary>
+<h4>Sócios na Receita</h4>${r.socios.length?'<ul>'+r.socios.map(s=>`<li>${esc(s.nome)}${s.qualificacao?' · '+esc(s.qualificacao):''}</li>`).join('')+'</ul>':'<p class="muted small">Não informado.</p>'}
+<h4>Dívida ativa (PGFN, ${esc(tri(f.pgfn.base))})</h4>${dv===null?'<p class="muted small">Consulta indisponível.</p>':dv.length?'<ul>'+dv.join('')+'</ul>':'<p class="muted small">Nada consta.</p>'}
+<h4>Sanções (CEIS e CNEP)</h4>${r.sancoes===null?'<p class="muted small">Consulta indisponível.</p>':r.sancoes.length?'<ul>'+r.sancoes.map(x=>`<li>${esc(x.categoria)} · ${esc(x.orgao)} · até ${esc(dataBR(x.fim))}${x.vigente?'':' (encerrada)'}</li>`).join('')+'</ul>':'<p class="muted small">Nada consta.</p>'}
+</details></div>`;
+ }
+
+ if(r.reforma)h+=`<div class="reforma"><strong>O que muda em 2027 para essa empresa</strong>${esc(r.reforma)}</div>`;
+
+ h+=`<div class="cta-box"><h3 style="font-size:24px;letter-spacing:-.025em">Seja avisado antes do problema virar bloqueio</h3><p>A consulta pública não vê a caixa postal do e-CAC nem dívidas inscritas depois da última base trimestral. O monitoramento vê.</p><a class="btn light auto" href="#espera">Entrar na lista de espera <svg class="ico arr" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>`;
+ $('rbody').innerHTML=h;
+ $('rbody').querySelectorAll('[data-retry]').forEach(b=>b.addEventListener('click',()=>consultar(ultimo,b)));
+}
+
+async function consultar(c,btnRetry){
+ const b=$('bc'),lab=b.querySelector('span');ultimo=c;
+ b.disabled=true;lab.textContent='Consultando…';if(btnRetry){btnRetry.disabled=true;btnRetry.textContent='Consultando…'}
+ $('st').textContent='Cruzando Receita Federal, PGFN e CGU. Leva poucos segundos.';$('e1').textContent='';
+ if(!btnRetry){$('rbody').innerHTML=esqueleto();$('resultado').classList.add('on');$('resultado').scrollIntoView({behavior:'smooth',block:'start'})}
+ let r=null;
+ try{const resp=await fetch(`${CFG.api}/api/consulta/${c}`);const j=await resp.json().catch(()=>({}));
+  if(!resp.ok){$('e1').textContent=j.detail||'Consulta indisponível agora. Tente de novo em instantes.'}else r=j}
+ catch(err){$('e1').textContent='Consulta indisponível agora. Confira a internet e tente de novo.'}
+ b.disabled=false;lab.textContent='Consultar meu CNPJ grátis';$('st').textContent='';
+ if(!r){if(btnRetry){btnRetry.disabled=false;btnRetry.textContent='Tentar de novo'}else{$('resultado').classList.remove('on');$('consulta').scrollIntoView({behavior:'smooth'});$('cnpj').focus({preventScroll:true})}return}
+ atual={cnpj:c,razao:r.empresa?.razao_social||'',nota:r.nota};
+ $('cnpj2').value=fmt(c);
+ $('lead-ctx').textContent=`Vamos vigiar o CNPJ ${fmt(c)}${atual.razao?' ('+atual.razao+')':''} e avisar pelo WhatsApp quando abrir a sua vaga.`;
+ render(r);
+ track('Search',{search_string:'cnpj',content_category:r.faixa});
+ if(!btnRetry)$('resultado').focus({preventScroll:true});
+}
+
+$('cnpj').addEventListener('input',e=>{e.target.value=fmt(e.target.value);$('e1').textContent=''});
+$('cnpj2').addEventListener('input',e=>{e.target.value=fmt(e.target.value)});
+$('fc').addEventListener('submit',e=>{
+ e.preventDefault();const c=so($('cnpj').value);
+ if(!c){$('e1').textContent='Digite o CNPJ da empresa.';$('cnpj').focus();return}
+ if(!valido(c)){$('e1').textContent='Esse CNPJ não é válido. Confira os 14 números.';$('cnpj').focus();return}
+ consultar(c);
+});
+$('fl').addEventListener('submit',async e=>{
+ e.preventDefault();const nome=$('nome').value.trim(),zap=so($('zap').value),c2=so($('cnpj2').value);
+ if(nome.length<2){$('e2').textContent='Digite seu nome.';$('nome').focus();return}
+ if(zap.length<10||zap.length>11){$('e2').textContent='Digite o WhatsApp com DDD, só números.';$('zap').focus();return}
+ if(c2&&!valido(c2)){$('e2').textContent='Esse CNPJ não é válido. Confira ou deixe em branco.';$('cnpj2').focus();return}
+ $('e2').textContent='';const b=$('bl');b.disabled=true;b.textContent='Enviando…';
+ const mesmo=atual&&atual.cnpj===c2;
+ try{const resp=await fetch(`${CFG.api}/api/lead`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nome,whatsapp:zap,cnpj:c2||null,razao_social:mesmo?atual.razao:null,nota:mesmo?atual.nota:null,origem:location.search.slice(1)||null})});
+  if(!resp.ok){const j=await resp.json().catch(()=>({}));throw new Error(j.detail||'')}}
+ catch(err){b.disabled=false;b.textContent='Entrar na lista de espera';$('e2').textContent=err.message||'Não foi possível enviar agora. Tente de novo.';return}
+ track('Lead');
+ $('fl').style.display='none';$('ok').classList.add('on');
+ if(CFG.whatsapp){const t=encodeURIComponent(`Oi! Quero vigiar o CNPJ ${fmt(c2)}${mesmo?` (nota ${atual.nota})`:''}. Meu nome é ${nome}.`);location.href=`https://wa.me/${CFG.whatsapp}?text=${t}`}
+});
+['nome','zap','cnpj2'].forEach(i=>$(i).addEventListener('input',()=>$('e2').textContent=''));
+
+// Barra fixa no celular: aparece quando o formulário sai da tela e some perto do plano e do resultado
+const bar=$('barra');
+if(bar&&'IntersectionObserver' in window){
+ const vis={form:true,plano:false,res:false};
+ const upd=()=>bar.classList.toggle('on',!vis.form&&!vis.plano&&!vis.res);
+ const io=new IntersectionObserver(es=>{es.forEach(x=>{vis[x.target.dataset.k]=x.isIntersecting});upd()});
+ $('fc').dataset.k='form';$('espera').dataset.k='plano';$('resultado').dataset.k='res';
+ [$('fc'),$('espera'),$('resultado')].forEach(el=>io.observe(el));
+ bar.querySelector('a').addEventListener('click',e=>{e.preventDefault();$('consulta').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('cnpj').focus({preventScroll:true}),450)});
+}
+}
+
+</script>
+</body>
+</html>

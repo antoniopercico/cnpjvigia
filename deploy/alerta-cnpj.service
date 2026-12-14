@@ -1,0 +1,14 @@
+[Unit]
+Description=CNPJ Vigia API
+After=network.target
+
+[Service]
+User=alerta
+WorkingDirectory=/opt/alerta-cnpj
+Environment=ALERTA_DB=/opt/alerta-cnpj/alerta.db
+Environment=ALERTA_SITE=/opt/alerta-cnpj/site/index.html
+ExecStart=/opt/alerta-cnpj/venv/bin/uvicorn app:app --host 127.0.0.1 --port 8000 --workers 2 --proxy-headers
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
