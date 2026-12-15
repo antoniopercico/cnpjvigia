@@ -384,7 +384,7 @@ footer .legal{margin-top:48px;padding-top:24px;border-top:1px solid rgba(255,255
 <div><h4>Fontes públicas</h4><ul><li>Receita Federal, cadastro do CNPJ</li><li>PGFN, dívida ativa da União e do FGTS</li><li>CGU, cadastros CEIS e CNEP</li></ul></div>
 <div><h4>Sobre a nota</h4><p>A nota de saúde fiscal é um indicador do CNPJ Vigia calculado a partir das bases públicas. Não é uma certidão.</p></div>
 </div>
-<div class="legal"><p>© 2026 CNPJ Vigia. Escopo federal.</p><p><a href="/privacidade">Política de privacidade</a> · <a href="/termos">Termos de uso</a></p></div>
+<div class="legal"><p>© 2026 CNPJ Vigia, um serviço da Pércico Estratégias Digitais Ltda · CNPJ 65.769.645/0001-39 · Av. Paulista, 1471, conj. 511, São Paulo/SP</p><p>Contato: <a href="mailto:contato@percico.com.br">contato@percico.com.br</a></p><p><a href="/privacidade">Política de privacidade</a> · <a href="/termos">Termos de uso</a></p></div>
 </div></footer>
 
 <script>
@@ -422,6 +422,7 @@ function atualizacao(fonte,f){
  if(/^CGU/.test(fonte))return`Atualizada em ${dataBR(f.sancoes.base)}`;
  return`Consultada em ${dataHora(f.receita.atualizado)}`;
 }
+const emIntegracao=nome=>`<div class="indisp">${icon('i-info','st-indisp')}<div><p style="font-weight:600">${esc(nome)}: verificação em integração</p><p class="muted small" style="margin-top:2px">Esta base ainda não entrou na consulta. A nota foi calculada com a Receita Federal e a PGFN.</p></div></div>`;
 const indisponivel=nome=>`<div class="indisp">${icon('i-info','st-indisp')}<div><p style="font-weight:600">${esc(nome)}: consulta indisponível</p><p class="muted small" style="margin-top:2px">A base não respondeu agora. O restante do resultado vale normalmente.</p><button class="btn ghost auto" type="button" data-retry>Tentar de novo</button></div></div>`;
 
 const esqueleto=()=>`<style>.sk{background:linear-gradient(90deg,#EAEFF4 25%,#F4F7FA 50%,#EAEFF4 75%);background-size:200% 100%;animation:sk 1.2s infinite linear;border-radius:12px}@keyframes sk{to{background-position:-200% 0}}</style>
@@ -456,7 +457,7 @@ function render(r){
 <div class="passo">${icon('i-arrow')}<span><strong>Próximo passo:</strong> ${esc(a.acao)}</span></div></div>`}).join('');
  }
  if(!f.pgfn.ok)rows+=indisponivel('Dívida ativa (PGFN)');
- if(!f.sancoes.ok)rows+=indisponivel('Sanções federais (CGU)');
+ if(!f.sancoes.ok)rows+=f.sancoes.base?indisponivel('Sanções federais (CGU)'):emIntegracao('Sanções federais (CGU)');
  if(!n){
   const vistas=[f.pgfn.ok&&'dívida ativa da União e do FGTS',f.sancoes.ok&&'sanções federais',f.receita.ok&&'cadastro na Receita'].filter(Boolean);
   h+=`<div class="okbox">${icon('i-ok','st-regular')}<div><p>Nenhuma pendência encontrada</p><p>Nada consta em: ${esc(vistas.join(', '))}. Isso vale para as bases públicas, com as datas abaixo.</p></div></div>`;
@@ -474,7 +475,7 @@ function render(r){
 <p><b>Consulta:</b> ${dataHora(r.consultado_em)}</p>
 <p><b>Receita Federal:</b> ${f.receita.ok?`dados de ${dataHora(f.receita.atualizado)}`:'indisponível'}</p>
 <p><b>PGFN:</b> ${f.pgfn.ok?`base do ${tri(f.pgfn.base)}, publicada a cada trimestre`:'indisponível'}</p>
-<p><b>CGU:</b> ${f.sancoes.ok?`base atualizada em ${dataBR(f.sancoes.base)}`:'indisponível'}</p></div></div>`;
+<p><b>CGU:</b> ${f.sancoes.ok?`base atualizada em ${dataBR(f.sancoes.base)}`:f.sancoes.base?'indisponível':'em integração'}</p></div></div>`;
  h+=`</div>`;
 
  if(e){

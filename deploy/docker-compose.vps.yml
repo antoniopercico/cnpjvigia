@@ -6,6 +6,8 @@ services:
     image: cnpjvigia:latest
     container_name: cnpjvigia
     restart: unless-stopped
+    environment:
+      - ADMIN_TOKEN=${ADMIN_TOKEN:-}
     volumes:
       - cnpjvigia-data:/data
     networks:

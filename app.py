@@ -3,6 +3,7 @@ numa consulta só, com uma nota de saúde de 0 a 100.
 
 Rodar:  uvicorn app:app --host 0.0.0.0 --port 8000
 """
+import hmac
 import json
 import os
 import re
@@ -14,7 +15,7 @@ from collections import defaultdict, deque
 from datetime import date, datetime, timedelta
 
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
@@ -277,6 +278,22 @@ def lead(l: Lead, req: Request):
 @app.get("/")
 def pagina():
     return FileResponse(SITE)
+
+
+@app.get("/admin/leads.csv", include_in_schema=False)
+def exportar_leads(token: str = ""):
+    """Planilha com os cadastros da lista de espera. Só abre com o ADMIN_TOKEN configurado no servidor."""
+    chave = os.environ.get("ADMIN_TOKEN", "")
+    if not chave or len(chave) < 24 or not hmac.compare_digest(token, chave):
+        raise HTTPException(404, "Not Found")
+    import csv, io
+    buf = io.StringIO()
+    w = csv.writer(buf, delimiter=";")
+    w.writerow(["criado_utc", "nome", "whatsapp", "cnpj", "razao_social", "nota", "origem"])
+    for r in db().execute("SELECT criado, nome, whatsapp, cnpj, razao_social, nota, origem FROM leads ORDER BY criado DESC"):
+        w.writerow(list(r))
+    return Response("\ufeff" + buf.getvalue(), media_type="text/csv; charset=utf-8",
+                    headers={"Content-Disposition": "attachment; filename=leads-cnpjvigia.csv", "Cache-Control": "no-store"})
 
 
 @app.get("/privacidade", include_in_schema=False)
