@@ -19,7 +19,7 @@
 <p>Conteúdo informativo. Não substitui a orientação do seu contador. Viu um erro? <a href="mailto:contato@percico.com.br?subject=Corre%C3%A7%C3%A3o">Avise a redação</a>.</p></section>
 </div>
 <aside class="m-lado"><h2 class="rot">Próximos prazos</h2>{{ x.lista_agenda(agenda) }}<a class="mais" href="/agenda">Ver todos os prazos</a>
-<div class="m-cta"><h2>Confira a situação do seu CNPJ</h2><p>Cadastro, dívida ativa e sanções federais. Grátis e sem senha.</p><a class="bt" href="/#consulta">Consultar CNPJ</a></div></aside>
+<div class="m-cta"><h2>Confira a situação do seu CNPJ</h2><p>Cadastro na Receita e dívida ativa da União. Grátis e sem senha.</p><a class="bt" href="/#consulta">Consultar CNPJ</a></div></aside>
 </div></article>
 <section class="w leia" aria-labelledby="lt"><h2 id="lt" class="rot">Leia também</h2><div class="trio sem">
 {% for o in outras %}<article><p class="cat"><a href="/noticias/editoria/{{ o.editoria }}">{{ o.editoria_nome }}</a></p><h3><a href="{{ o.url }}">{{ o.titulo }}</a></h3><p class="meta">{{ o.publicado|curta }} · {{ o.minutos }} min</p></article>{% endfor %}
