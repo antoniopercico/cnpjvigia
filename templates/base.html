@@ -1,0 +1,53 @@
+{% import '_macros.html' as x with context %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block titulo %}{% endblock %}</title>
+<meta name="description" content="{% block descricao %}{% endblock %}">
+{% block robo %}<meta name="robots" content="max-image-preview:large">{% endblock %}
+
+<link rel="canonical" href="{{ BASE }}{% block caminho %}{% endblock %}">
+<meta property="og:site_name" content="CNPJ Vigia">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="{{ self.titulo() }}">
+<meta property="og:description" content="{{ self.descricao() }}">
+<meta property="og:url" content="{{ BASE }}{{ self.caminho() }}">
+{% block og %}<meta property="og:type" content="website"><meta property="og:image" content="{{ BASE }}/portal/fotos/comercio-og.jpg">{% endblock %}
+
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="CNPJ Vigia Notícias" href="/noticias/feed.xml">
+<link rel="icon" href="/marca/icone-32.png" sizes="32x32">
+<link rel="icon" href="/marca/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/marca/icone-180.png">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="preload" href="/portal/fontes/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/portal/portal.css?v={{ V }}">
+{% block cabeca %}{% endblock %}
+</head>
+<body>
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+<header class="topo">
+<div class="faixa"><div class="w"><span class="hoje">{{ hoje_semana|capitalize }}, {{ hoje|extenso }}</span>
+{% if proximo %}<a href="/agenda"><b>Próximo prazo</b> {{ proximo.data|curta }}: {{ proximo.titulo[0]|lower }}{{ proximo.titulo[1:] }}</a>{% endif %}</div></div>
+<div class="w mast"><a class="logo" href="/noticias" aria-label="CNPJ Vigia, capa das notícias">{% include '_marca.html' %}</a>
+<a class="bt" href="/#consulta">Consultar CNPJ</a></div>
+<nav class="secoes" aria-label="Editorias"><div class="w">
+<a href="/noticias"{% if atual=='capa' %} aria-current="page"{% endif %}>Capa</a>
+{% for k,v in EDITORIAS.items() %}<a href="/noticias/editoria/{{ k }}"{% if atual==k %} aria-current="{{ 'true' if m is defined else 'page' }}"{% endif %}>{{ v[0] }}</a>
+{% endfor %}
+<a href="/agenda"{% if atual=='agenda' %} aria-current="page"{% endif %}>Agenda fiscal</a>
+<a href="/calculadora-limite-mei"{% if atual=='calc' %} aria-current="page"{% endif %}>Calculadora do MEI</a>
+</div></nav>
+</header>
+<main id="conteudo">{% block corpo %}{% endblock %}</main>
+<footer class="rod"><div class="w">
+<div class="rod-top"><div>{% include '_marca_clara.html' %}<p>Notícias e prazos para quem tem empresa pequena, com a fonte à vista.</p></div>
+<nav aria-label="Rodapé"><ul><li><a href="/noticias">Notícias</a></li><li><a href="/agenda">Agenda fiscal</a></li><li><a href="/calculadora-limite-mei">Calculadora do MEI</a></li><li><a href="/#consulta">Consulta de CNPJ</a></li></ul>
+<ul><li><a href="/noticias/politica-editorial">Política editorial</a></li><li><a href="/privacidade">Privacidade</a></li><li><a href="/termos">Termos de uso</a></li><li><a href="/noticias/feed.xml">RSS</a></li></ul></nav></div>
+<p class="legal">© {{ hoje.year }} CNPJ Vigia, um serviço da Pércico Estratégias Digitais Ltda · CNPJ 65.769.645/0001-39 · Av. Paulista, 1471, conj. 511, São Paulo/SP · <a href="mailto:contato@percico.com.br">contato@percico.com.br</a></p>
+</div></footer>
+{% block fim %}{% endblock %}
+</body>
+</html>

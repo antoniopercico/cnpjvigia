@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block titulo %}Agenda fiscal 2027 da pequena empresa e do MEI | CNPJ Vigia{% endblock %}
+{% block descricao %}Os prazos federais de 2027 que afetam quem é MEI ou está no Simples Nacional, em ordem de data.{% endblock %}
+{% block caminho %}/agenda{% endblock %}
+{% block corpo %}
+<div class="w cab"><h1>Agenda fiscal</h1><p>Os próximos prazos federais para MEI e Simples Nacional. Guias mensais de rotina e obrigações estaduais ou municipais não entram aqui.</p></div>
+<ol class="w agenda">{% for a in agenda %}<li>{{ x.data(a.data) }}<div><p class="cat">{{ a.publico }}{% if a.data.year != hoje.year %} · {{ a.data.year }}{% endif %}</p><h2>{{ a.titulo }}</h2><p>{{ a.texto }}</p>{% if a.link %}<a class="mais" href="{{ a.link }}">Entenda a regra</a>{% endif %}</div></li>{% endfor %}</ol>
+{% endblock %}

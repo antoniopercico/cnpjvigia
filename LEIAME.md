@@ -29,3 +29,10 @@ A VPS já roda o Coolify, que ocupa as portas 80 e 443. Use o Coolify em vez do 
 5. Em Scheduled Tasks, crie:
    - `cd /data && python /app/importar.py sancoes`, todo dia às 6h10 (`10 6 * * *`)
    - `cd /data && python /app/importar.py pgfn`, toda segunda às 3h20 (`20 3 * * 1`)
+
+## Portal de notícias
+- `portal.py`: capa (`/noticias`), editorias, matérias, agenda, calculadora do MEI, RSS e sitemaps.
+- Nova matéria: crie `conteudo/endereco-da-materia.md` copiando o cabeçalho de uma existente. `ordem` define a posição entre as do mesmo dia (1 é a manchete). Data futura fica fora do ar até a hora marcada.
+- `foto: nome` usa `site/portal/fotos/nome-1600.webp`, `nome-800.webp` e `nome-og.jpg` (1200x630).
+- Prazos ficam em `conteudo/agenda.json` e somem sozinhos quando vencem.
+- Ao corrigir uma matéria publicada, preencha `atualizado`.

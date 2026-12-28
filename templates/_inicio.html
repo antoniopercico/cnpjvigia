@@ -1,0 +1,5 @@
+<section class="sec" style="padding-top:0"><div class="wrap">
+<div class="sec-head"><h2>O que muda para a sua empresa</h2><p>Prazos e regras de MEI, Simples e reforma tributária, explicados com a fonte.</p></div>
+<div class="nots">{% for m in materias %}<a href="{{ m.url }}"><img src="/portal/fotos/{{ m.foto }}-800.webp" width="800" height="533" alt="" loading="lazy" decoding="async"><span class="n">{{ m.editoria_nome }}</span><h3>{{ m.titulo }}</h3></a>{% endfor %}</div>
+<a class="link" href="/noticias" style="display:inline-block;margin-top:32px">Ver todas as notícias</a>
+</div></section>

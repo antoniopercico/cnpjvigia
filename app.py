@@ -15,9 +15,11 @@ from collections import defaultdict, deque
 from datetime import date, datetime, timedelta
 
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import FileResponse, JSONResponse, Response
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
+
+import portal
 
 DB = os.environ.get("ALERTA_DB", "alerta.db")
 SITE = os.environ.get("ALERTA_SITE", "site/index.html")
@@ -26,6 +28,7 @@ LIMITE_POR_MINUTO = 20
 
 app = FastAPI(title="CNPJ Vigia", docs_url=None, redoc_url=None)
 _acessos = defaultdict(deque)
+app.include_router(portal.rota)
 
 
 def db():
@@ -196,7 +199,7 @@ def reforma(rec):
     if rec.get("opcao_pelo_simples"):
         return ("No Simples, seus clientes empresas passam a usar crédito de IBS e CBS das suas notas. "
                 "A lei prevê a opção de recolher esses tributos por fora do Simples. Vale decidir com o seu contador.")
-    return ("A partir de 2027 a CBS substitui PIS e Cofins. O crédito das suas compras passa a depender "
+    return ("A partir de 1º de março de 2027 a CBS substitui PIS e Cofins. O crédito das suas compras passa a depender "
             "de o fornecedor ter recolhido o imposto, e o cadastro fiscal dos produtos precisa estar certo.")
 
 
@@ -277,7 +280,8 @@ def lead(l: Lead, req: Request):
 
 @app.get("/")
 def pagina():
-    return FileResponse(SITE)
+    with open(SITE, encoding="utf-8") as f:
+        return HTMLResponse(f.read().replace("<!--NOTICIAS-->", portal.bloco_inicial()))
 
 
 @app.get("/admin/leads.csv", include_in_schema=False)
@@ -314,3 +318,7 @@ def favicon():
 _MARCA = os.path.join(os.path.dirname(SITE), "marca")
 if os.path.isdir(_MARCA):
     app.mount("/marca", StaticFiles(directory=_MARCA), name="marca")
+
+_PORTAL = os.path.join(os.path.dirname(SITE), "portal")
+if os.path.isdir(_PORTAL):
+    app.mount("/portal", StaticFiles(directory=_PORTAL), name="portal")

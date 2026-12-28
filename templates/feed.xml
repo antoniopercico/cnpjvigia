@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>CNPJ Vigia Notícias</title><link>{{ BASE }}/noticias</link><description>Notícias e prazos para quem tem empresa pequena</description><language>pt-BR</language><atom:link href="{{ BASE }}/noticias/feed.xml" rel="self" type="application/rss+xml"/>
+{% for m in materias %}<item><title>{{ m.titulo }}</title><link>{{ BASE }}{{ m.url }}</link><guid>{{ BASE }}{{ m.url }}</guid><description>{{ m.linha }}</description><category>{{ m.editoria_nome }}</category><pubDate>{{ rfc(m.publicado) }}</pubDate></item>
+{% endfor %}</channel></rss>
