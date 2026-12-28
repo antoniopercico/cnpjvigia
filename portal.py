@@ -93,11 +93,11 @@ def proximos(n=None):
     return [x for x in AGENDA if x["data"] >= h][:n]
 
 
-_css = RAIZ / "site" / "portal" / "portal.css"
+_estaticos = [RAIZ / "site" / "portal" / n for n in ("portal.css", "medicao.js")]
 env = Environment(loader=FileSystemLoader(RAIZ / "templates"), autoescape=select_autoescape(["html", "xml"]),
                   trim_blocks=True, lstrip_blocks=True)
 env.globals.update(EDITORIAS=EDITORIAS, BASE=BASE, MESES=MESES,
-                   V=hashlib.md5(_css.read_bytes()).hexdigest()[:8] if _css.exists() else "0")
+                   V=hashlib.md5(b"".join(p.read_bytes() for p in _estaticos)).hexdigest()[:8])
 env.filters.update(extenso=extenso, curta=curta, iso=lambda d: d.isoformat(),
                    ld=lambda o: Markup(json.dumps(o, ensure_ascii=False).replace("<", "\\u003c")))
 

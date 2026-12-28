@@ -50,3 +50,12 @@ def test_head_e_www():
     r = c.get("/", headers={"host": "www.cnpjvigia.com.br"}, follow_redirects=False)
     assert r.headers["location"] == "https://cnpjvigia.com.br/"
     assert c.get("/").status_code == 200
+
+
+def test_paginas_tem_medicao_e_contexto():
+    m = P.publicadas()[0]
+    for u, t in (("/", "inicio"), ("/noticias", "capa"), (m["url"], "materia"), ("/agenda", "agenda"),
+                 ("/calculadora-limite-mei", "calculadora"), ("/noticias/editoria/mei", "editoria")):
+        h = c.get(u).text
+        assert f'data-tipo="{t}"' in h and h.count("/portal/medicao.js?v=") == 1, u
+    assert f'data-materia="{m["slug"]}"' in c.get(m["url"]).text

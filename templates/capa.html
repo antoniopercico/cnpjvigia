@@ -2,22 +2,23 @@
 {% block titulo %}Notícias para quem tem CNPJ: Simples, MEI e reforma | CNPJ Vigia{% endblock %}
 {% block descricao %}Reforma tributária, Simples Nacional, MEI e gestão explicados para o dono de empresa pequena, com prazos e fontes oficiais.{% endblock %}
 {% block caminho %}/noticias{% endblock %}
+{% block dados %}data-tipo="capa"{% endblock %}
 {% block corpo %}
 <h1 class="so-leitor">CNPJ Vigia Notícias</h1>
 <div class="w capa">
 {% set p = materias[0] %}
-<article class="manchete">
+<article class="manchete" data-zona="manchete">
 <a href="{{ p.url }}" tabindex="-1" aria-hidden="true">{{ x.foto(p, '(min-width:1100px) 830px, 100vw', prioridade=True) }}</a>
 <p class="cat"><a href="/noticias/editoria/{{ p.editoria }}">{{ p.editoria_nome }}</a></p>
 <h2><a href="{{ p.url }}">{{ p.titulo }}</a></h2>
 <p class="dek">{{ p.linha }}</p>
 <p class="meta">{{ p.publicado|curta }} · {{ p.minutos }} min de leitura</p>
 </article>
-<aside class="trilho" aria-labelledby="ag"><h2 id="ag" class="rot">Agenda do CNPJ</h2>
+<aside class="trilho" data-zona="agenda" aria-labelledby="ag"><h2 id="ag" class="rot">Agenda do CNPJ</h2>
 {{ x.lista_agenda(agenda) }}
 <a class="mais" href="/agenda">Ver todos os prazos</a></aside>
 </div>
-<div class="w trio">
+<div class="w trio" data-zona="destaques">
 {% for m in materias[1:4] %}
 <article><a href="{{ m.url }}" tabindex="-1" aria-hidden="true">{{ x.foto(m, '(min-width:900px) 380px, 100vw') }}</a>
 <p class="cat"><a href="/noticias/editoria/{{ m.editoria }}">{{ m.editoria_nome }}</a></p>
@@ -25,13 +26,13 @@
 <p class="meta">{{ m.minutos }} min de leitura</p></article>
 {% endfor %}
 </div>
-<section class="servico"><div class="w">
+<section class="servico" data-zona="faixa_servico"><div class="w">
 <div><h2>Sua empresa tem alguma pendência federal?</h2><p>A consulta cruza o cadastro da Receita com a dívida ativa da União e do FGTS. É grátis e não pede senha.</p></div>
 <a class="bt claro" href="/#consulta">Consultar meu CNPJ</a></div></section>
 {% if materias|length > 4 %}
-<div class="w resto"><section aria-labelledby="mn"><h2 id="mn" class="rot">Mais notícias</h2>
+<div class="w resto"><section aria-labelledby="mn" data-zona="lista"><h2 id="mn" class="rot">Mais notícias</h2>
 {% for m in materias[4:16] %}{{ x.linha(m) }}{% endfor %}</section>
-<aside class="ferr"><h2 class="rot">Ferramenta</h2><h3><a href="/calculadora-limite-mei">Passei do limite do MEI?</a></h3>
+<aside class="ferr" data-zona="ferramenta"><h2 class="rot">Ferramenta</h2><h3><a href="/calculadora-limite-mei">Passei do limite do MEI?</a></h3>
 <p>Informe o faturamento de 2026 e os meses de atividade. A calculadora mostra em qual regra você cai e o prazo.</p><a class="mais" href="/calculadora-limite-mei">Fazer a conta</a></aside></div>
 {% endif %}
 {% endblock %}

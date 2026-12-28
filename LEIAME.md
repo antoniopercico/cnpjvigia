@@ -37,5 +37,6 @@ A VPS já roda o Coolify, que ocupa as portas 80 e 443. Use o Coolify em vez do 
 - Prazos ficam em `conteudo/agenda.json` e somem sozinhos quando vencem.
 - Ao corrigir uma matéria publicada, preencha `atualizado`.
 - Publicação: a VPS confere a branch `main` a cada 10 minutos (`deploy/atualizar.sh`) e publica sozinha. Se o site não responder, volta para a versão anterior. Registro em `/var/log/cnpjvigia-deploy.log`.
-- Fluxo das matérias: o rascunho fica numa branch `pauta/AAAA-MM-DD`; só vai para a `main` depois do "publica" do Antonio. Rode `python -m pytest -q test_portal.py` antes.
-- Pauta diária: tarefa agendada no Claude, de segunda a sexta de manhã, prepara o rascunho e espera o "publica".
+- Fluxo das matérias: o editor (Claude) apura, testa (`python -m pytest -q test_portal.py`) e publica direto na `main`. O que não tiver confirmação em fonte primária fica numa branch `pauta/AAAA-MM-DD` e não vai ao ar.
+- Pauta diária: tarefa agendada no Claude, de segunda a sexta de manhã. O Antonio acompanha pelo resumo e pode pedir para tirar ou corrigir.
+- Medição: mapa de eventos, funil e padrão de UTM em `docs/medicao.md`.

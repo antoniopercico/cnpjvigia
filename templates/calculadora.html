@@ -2,8 +2,9 @@
 {% block titulo %}Calculadora do limite do MEI: 2026 e volta em 2027 | CNPJ Vigia{% endblock %}
 {% block descricao %}Informe o faturamento de 2026 e veja se você continua MEI, volta de forma automática ou precisa pedir o reenquadramento em janeiro.{% endblock %}
 {% block caminho %}/calculadora-limite-mei{% endblock %}
+{% block dados %}data-tipo="calculadora"{% endblock %}
 {% block corpo %}
-<div class="w cab"><h1>Passei do limite do MEI?</h1><p>Informe quanto você faturou em 2026. A conta é feita no seu aparelho e nada é enviado.</p></div>
+<div class="w cab"><h1>Passei do limite do MEI?</h1><p>Informe quanto você faturou em 2026. A conta é feita no seu aparelho e o valor não é enviado.</p></div>
 <div class="w calc"><form id="f" novalidate>
 <label for="v">Faturamento bruto em 2026</label><div class="real"><span>R$</span><input id="v" inputmode="decimal" autocomplete="off" placeholder="0,00" aria-describedby="e"></div>
 <label for="m">Quando você abriu o MEI?</label><select id="m"><option value="12">Antes de 2026</option>{% for n in MESES %}<option value="{{ 12-loop.index0 }}">{{ n|capitalize }} de 2026</option>{% endfor %}</select>
@@ -19,10 +20,10 @@
 const ler=t=>{t=t.replace(/[^\d.,]/g,'');if(t.includes(','))t=t.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(t))t=t.replace(/\./g,'');return t===''?NaN:Number(t)};
 $('f').addEventListener('submit',ev=>{ev.preventDefault();const v=ler($('v').value),m=+$('m').value;
 if(!isFinite(v)||v<0){$('e').textContent='Digite o faturamento em reais, por exemplo 85.000,00.';$('v').focus();return}$('e').textContent='';
-const c=x=>Math.round(x*100)/100,l=c(81000*m/12),t=c(l*1.2),n=c(110000*m/12);let h,p;
-if(v<=l){h='Você está dentro do limite';p='Continua MEI em 2027, sem precisar pedir nada.'}
-else if(v<=t){h='Você volta ao MEI de forma automática';p='O excesso ficou em até 20%. A Receita reenquadra a partir de 1º de janeiro de 2027. O valor que passou do limite de 2026 ainda precisa ser declarado e pago.'}
-else if(v<=n){h='Você precisa pedir, de 4 a 29 de janeiro';p='O excesso passou de 20%, mas ficou dentro do novo teto. O pedido é feito no Portal do Simples Nacional. Os impostos de 2026 terão de ser acertados como microempresa: fale com um contador.'}
-else{h='Você não pode optar pelo MEI em janeiro';p='O faturamento passou do novo teto. A empresa segue como microempresa, e 2026 precisa ser acertado com um contador.'}
-$('s').innerHTML='<h2>'+h+'</h2><p>'+p+'</p><dl><div><dt>Seu faturamento</dt><dd>'+brl(v)+'</dd></div><div><dt>Limite em 2026</dt><dd>'+brl(l)+'</dd></div><div><dt>Limite com tolerância de 20%</dt><dd>'+brl(t)+'</dd></div><div><dt>Teto da regra de transição</dt><dd>'+brl(n)+'</dd></div></dl>';});})();
+const c=x=>Math.round(x*100)/100,l=c(81000*m/12),t=c(l*1.2),n=c(110000*m/12);let h,p,r;
+if(v<=l){r='dentro_do_limite';h='Você está dentro do limite';p='Continua MEI em 2027, sem precisar pedir nada.'}
+else if(v<=t){r='volta_automatica';h='Você volta ao MEI de forma automática';p='O excesso ficou em até 20%. A Receita reenquadra a partir de 1º de janeiro de 2027. O valor que passou do limite de 2026 ainda precisa ser declarado e pago.'}
+else if(v<=n){r='precisa_pedir';h='Você precisa pedir, de 4 a 29 de janeiro';p='O excesso passou de 20%, mas ficou dentro do novo teto. O pedido é feito no Portal do Simples Nacional. Os impostos de 2026 terão de ser acertados como microempresa: fale com um contador.'}
+else{r='fora_do_mei';h='Você não pode optar pelo MEI em janeiro';p='O faturamento passou do novo teto. A empresa segue como microempresa, e 2026 precisa ser acertado com um contador.'}
+$('s').innerHTML='<h2>'+h+'</h2><p>'+p+'</p><dl><div><dt>Seu faturamento</dt><dd>'+brl(v)+'</dd></div><div><dt>Limite em 2026</dt><dd>'+brl(l)+'</dd></div><div><dt>Limite com tolerância de 20%</dt><dd>'+brl(t)+'</dd></div><div><dt>Teto da regra de transição</dt><dd>'+brl(n)+'</dd></div></dl>';window.cvMede&&cvMede('calculadora_usada',{resultado:r});});})();
 </script>{% endblock %}

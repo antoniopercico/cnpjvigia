@@ -256,7 +256,7 @@ footer .legal{margin-top:48px;padding-top:24px;border-top:1px solid rgba(255,255
 @media(min-width:760px){footer .cols{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
-<body>
+<body data-tipo="inicio">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
  <symbol id="i-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="m7.5 12.5 3 3 6-6.5"/></symbol>
  <symbol id="i-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4.5M12 17.2v.1"/></symbol>
@@ -273,7 +273,7 @@ footer .legal{margin-top:48px;padding-top:24px;border-top:1px solid rgba(255,255
 
 <header class="top"><div class="wrap">
 <a class="logo" href="/" aria-label="CNPJ Vigia, página inicial"><svg class="marca" role="img" aria-label="CNPJ Vigia" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1210 242"><g transform="translate(-166 -307)"><path fill="#FFFFFF" fill-rule="evenodd" d="M168 328 Q164 314 184 314 H246 Q268 314 278 335 L341 457 453 382 400 494 Q395 506 381 516 L344 543 Q328 554 312 543 L274 517 Q262 509 255 495 Z M621 390 L605 397 C589 362 532 375 532 418 C532 461 588 473 605 438 L621 445 C597 494 515 479 515 418 C515 357 596 341 621 390Z M634 472V363H650L710 443V363H727V472H711L651 392V472Z M747 472V363H789C840 363 840 431 789 431H764V472Z M764 379V415H788C816 415 816 379 788 379Z M820 444L837 441C840 465 871 463 871 438V363H888V438C888 482 828 487 820 444Z M926 363H956L986 440L1015 363H1045L1000 472H971Z M1054 363H1082V472H1054Z M1203 382L1182 398C1164 375 1123 384 1123 418C1123 447 1153 457 1177 444V431H1154V410H1205V457C1167 491 1095 473 1095 418C1095 361 1166 342 1203 382Z M1222 363H1250V472H1222Z M1257 472L1301 363H1331L1376 472H1346L1337 449H1295L1286 472Z M1303 427H1329L1316 393Z"/><path fill="#10B995" d="M337 404 L374 329 Q385 308 410 308 H481 Q488 308 485 314 L453 382 H418 Q414 382 409 384 L346 412 Q332 417 337 404Z"/></g></svg></a>
-<nav aria-label="Principal"><a href="/noticias">Notícias</a><a class="hide-sm" href="#como">Como funciona</a><a class="hide-sm" href="#espera">Plano</a><a class="pill" href="#consulta">Consultar</a></nav>
+<nav aria-label="Principal" data-zona="topo"><a href="/noticias">Notícias</a><a class="hide-sm" href="#como">Como funciona</a><a class="hide-sm" href="#espera">Plano</a><a class="pill" href="#consulta">Consultar</a></nav>
 </div></header>
 
 <main>
@@ -385,7 +385,7 @@ footer .legal{margin-top:48px;padding-top:24px;border-top:1px solid rgba(255,255
 </div>
 </div></section>
 </main>
-<div class="barra" id="barra"><a class="btn" href="#consulta">Consultar meu CNPJ grátis</a></div>
+<div class="barra" id="barra" data-zona="barra_movel"><a class="btn" href="#consulta">Consultar meu CNPJ grátis</a></div>
 
 <footer><div class="wrap">
 <svg class="marca" role="img" aria-label="CNPJ Vigia" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1210 242"><g transform="translate(-166 -307)"><path fill="#FFFFFF" fill-rule="evenodd" d="M168 328 Q164 314 184 314 H246 Q268 314 278 335 L341 457 453 382 400 494 Q395 506 381 516 L344 543 Q328 554 312 543 L274 517 Q262 509 255 495 Z M621 390 L605 397 C589 362 532 375 532 418 C532 461 588 473 605 438 L621 445 C597 494 515 479 515 418 C515 357 596 341 621 390Z M634 472V363H650L710 443V363H727V472H711L651 392V472Z M747 472V363H789C840 363 840 431 789 431H764V472Z M764 379V415H788C816 415 816 379 788 379Z M820 444L837 441C840 465 871 463 871 438V363H888V438C888 482 828 487 820 444Z M926 363H956L986 440L1015 363H1045L1000 472H971Z M1054 363H1082V472H1054Z M1203 382L1182 398C1164 375 1123 384 1123 418C1123 447 1153 457 1177 444V431H1154V410H1205V457C1167 491 1095 473 1095 418C1095 361 1166 342 1203 382Z M1222 363H1250V472H1222Z M1257 472L1301 363H1331L1376 472H1346L1337 449H1295L1286 472Z M1303 427H1329L1316 393Z"/><path fill="#10B995" d="M337 404 L374 329 Q385 308 410 308 H481 Q488 308 485 314 L453 382 H418 Q414 382 409 384 L346 412 Q332 417 337 404Z"/></g></svg>
@@ -397,7 +397,9 @@ footer .legal{margin-top:48px;padding-top:24px;border-top:1px solid rgba(255,255
 <div class="legal"><p>© 2026 CNPJ Vigia, um serviço da Pércico Estratégias Digitais Ltda · CNPJ 65.769.645/0001-39 · Av. Paulista, 1471, conj. 511, São Paulo/SP</p><p>Contato: <a href="mailto:contato@percico.com.br">contato@percico.com.br</a></p><p><a href="/privacidade">Política de privacidade</a> · <a href="/termos">Termos de uso</a></p></div>
 </div></footer>
 
+<script src="/portal/medicao.js?v=1"></script>
 <script>
+window.cvMede=window.cvMede||function(){};
 {
 // Configure antes de publicar. A API é servida no mesmo domínio (/api/...).
 const CFG={api:'',whatsapp:'',pixel:''};
@@ -508,7 +510,7 @@ ${e.municipio?`<div><dt>Cidade</dt><dd>${esc(e.municipio)}${e.uf?' / '+esc(e.uf)
 
  if(r.reforma)h+=`<div class="reforma"><strong>O que muda em 2027 para essa empresa</strong>${esc(r.reforma)}</div>`;
 
- h+=`<div class="cta-box"><h3 style="font-size:24px;letter-spacing:-.025em">Seja avisado antes do problema virar bloqueio</h3><p>A consulta pública não vê a caixa postal do e-CAC nem dívidas inscritas depois da última base trimestral. O monitoramento vê.</p><a class="btn light auto" href="#espera">Entrar na lista de espera <svg class="ico arr" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>`;
+ h+=`<div class="cta-box" data-zona="resultado"><h3 style="font-size:24px;letter-spacing:-.025em">Seja avisado antes do problema virar bloqueio</h3><p>A consulta pública não vê a caixa postal do e-CAC nem dívidas inscritas depois da última base trimestral. O monitoramento vê.</p><a class="btn light auto" href="#espera">Entrar na lista de espera <svg class="ico arr" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>`;
  $('rbody').innerHTML=h;
  $('rbody').querySelectorAll('[data-retry]').forEach(b=>b.addEventListener('click',()=>consultar(ultimo,b)));
 }
@@ -518,16 +520,17 @@ async function consultar(c,btnRetry){
  b.disabled=true;lab.textContent='Consultando…';if(btnRetry){btnRetry.disabled=true;btnRetry.textContent='Consultando…'}
  $('st').textContent='Cruzando Receita Federal, PGFN e CGU. Leva poucos segundos.';$('e1').textContent='';
  if(!btnRetry){$('rbody').innerHTML=esqueleto();$('resultado').classList.add('on');$('resultado').scrollIntoView({behavior:'smooth',block:'start'})}
- let r=null;
- try{const resp=await fetch(`${CFG.api}/api/consulta/${c}`);const j=await resp.json().catch(()=>({}));
+ let r=null,codigo='rede';cvMede('consulta_iniciada',{manchete:VAR});
+ try{const resp=await fetch(`${CFG.api}/api/consulta/${c}`);codigo=String(resp.status);const j=await resp.json().catch(()=>({}));
   if(!resp.ok){$('e1').textContent=j.detail||'Consulta indisponível agora. Tente de novo em instantes.'}else r=j}
  catch(err){$('e1').textContent='Consulta indisponível agora. Confira a internet e tente de novo.'}
  b.disabled=false;lab.textContent='Consultar meu CNPJ grátis';$('st').textContent='';
- if(!r){if(btnRetry){btnRetry.disabled=false;btnRetry.textContent='Tentar de novo'}else{$('resultado').classList.remove('on');$('consulta').scrollIntoView({behavior:'smooth'});$('cnpj').focus({preventScroll:true})}return}
+ if(!r){cvMede('consulta_erro',{codigo,manchete:VAR});if(btnRetry){btnRetry.disabled=false;btnRetry.textContent='Tentar de novo'}else{$('resultado').classList.remove('on');$('consulta').scrollIntoView({behavior:'smooth'});$('cnpj').focus({preventScroll:true})}return}
  atual={cnpj:c,razao:r.empresa?.razao_social||'',nota:r.nota};
  $('cnpj2').value=fmt(c);
  $('lead-ctx').textContent=`Vamos vigiar o CNPJ ${fmt(c)}${atual.razao?' ('+atual.razao+')':''} e avisar pelo WhatsApp quando abrir a sua vaga.`;
  render(r);
+ cvMede('consulta_concluida',{faixa:r.faixa,manchete:VAR});
  track('Search',{search_string:'cnpj',content_category:r.faixa,content_name:'manchete_'+VAR});
  if(!btnRetry)$('resultado').focus({preventScroll:true});
 }
@@ -550,6 +553,7 @@ $('fl').addEventListener('submit',async e=>{
  try{const resp=await fetch(`${CFG.api}/api/lead`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nome,whatsapp:zap,cnpj:c2||null,razao_social:mesmo?atual.razao:null,nota:mesmo?atual.nota:null,origem:['v='+VAR,location.search.slice(1)].filter(Boolean).join('&')})});
   if(!resp.ok){const j=await resp.json().catch(()=>({}));throw new Error(j.detail||'')}}
  catch(err){b.disabled=false;b.textContent='Entrar na lista de espera';$('e2').textContent=err.message||'Não foi possível enviar agora. Tente de novo.';return}
+ cvMede('generate_lead',{manchete:VAR,informou_cnpj:c2?'sim':'nao',apos_consulta:atual?'sim':'nao'});
  track('Lead',{content_name:'manchete_'+VAR});
  $('fl').style.display='none';$('ok').classList.add('on');
  if(CFG.whatsapp){const t=encodeURIComponent(`Oi! Quero vigiar o CNPJ ${fmt(c2)}${mesmo?` (nota ${atual.nota})`:''}. Meu nome é ${nome}.`);location.href=`https://wa.me/${CFG.whatsapp}?text=${t}`}

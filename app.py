@@ -308,7 +308,8 @@ def lead(l: Lead, req: Request):
 @app.get("/")
 def pagina():
     with open(SITE, encoding="utf-8") as f:
-        return HTMLResponse(f.read().replace("<!--NOTICIAS-->", portal.bloco_inicial()))
+        return HTMLResponse(f.read().replace("<!--NOTICIAS-->", portal.bloco_inicial())
+                            .replace("medicao.js?v=1", "medicao.js?v=" + portal.env.globals["V"]))
 
 
 @app.get("/admin/leads.csv", include_in_schema=False)

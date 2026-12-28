@@ -26,14 +26,14 @@
 <link rel="stylesheet" href="/portal/portal.css?v={{ V }}">
 {% block cabeca %}{% endblock %}
 </head>
-<body>
+<body {% block dados %}data-tipo="outra"{% endblock %}>
 <a class="pular" href="#conteudo">Ir para o conteúdo</a>
-<header class="topo">
+<header class="topo" data-zona="topo">
 <div class="faixa"><div class="w"><span class="hoje">{{ hoje_semana|capitalize }}, {{ hoje|extenso }}</span>
 {% if proximo %}<a href="/agenda"><b>Próximo prazo</b> {{ proximo.data|curta }}: {{ proximo.titulo[0]|lower }}{{ proximo.titulo[1:] }}</a>{% endif %}</div></div>
 <div class="w mast"><a class="logo" href="/noticias" aria-label="CNPJ Vigia, capa das notícias">{% include '_marca.html' %}</a>
 <a class="bt" href="/#consulta">Consultar CNPJ</a></div>
-<nav class="secoes" aria-label="Editorias"><div class="w">
+<nav class="secoes" data-zona="menu" aria-label="Editorias"><div class="w">
 <a href="/noticias"{% if atual=='capa' %} aria-current="page"{% endif %}>Capa</a>
 {% for k,v in EDITORIAS.items() %}<a href="/noticias/editoria/{{ k }}"{% if atual==k %} aria-current="{{ 'true' if m is defined else 'page' }}"{% endif %}>{{ v[0] }}</a>
 {% endfor %}
@@ -42,12 +42,13 @@
 </div></nav>
 </header>
 <main id="conteudo">{% block corpo %}{% endblock %}</main>
-<footer class="rod"><div class="w">
+<footer class="rod" data-zona="rodape"><div class="w">
 <div class="rod-top"><div>{% include '_marca_clara.html' %}<p>Notícias e prazos para quem tem empresa pequena, com a fonte à vista.</p></div>
 <nav aria-label="Rodapé"><ul><li><a href="/noticias">Notícias</a></li><li><a href="/agenda">Agenda fiscal</a></li><li><a href="/calculadora-limite-mei">Calculadora do MEI</a></li><li><a href="/#consulta">Consulta de CNPJ</a></li></ul>
 <ul><li><a href="/noticias/politica-editorial">Política editorial</a></li><li><a href="/privacidade">Privacidade</a></li><li><a href="/termos">Termos de uso</a></li><li><a href="/noticias/feed.xml">RSS</a></li></ul></nav></div>
 <p class="legal">© {{ hoje.year }} CNPJ Vigia, um serviço da Pércico Estratégias Digitais Ltda · CNPJ 65.769.645/0001-39 · Av. Paulista, 1471, conj. 511, São Paulo/SP · <a href="mailto:contato@percico.com.br">contato@percico.com.br</a></p>
 </div></footer>
+<script src="/portal/medicao.js?v={{ V }}"></script>
 {% block fim %}{% endblock %}
 </body>
 </html>

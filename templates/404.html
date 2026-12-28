@@ -3,5 +3,6 @@
 {% block descricao %}A página não existe ou mudou de endereço.{% endblock %}
 {% block robo %}<meta name="robots" content="noindex">{% endblock %}
 {% block caminho %}/noticias{% endblock %}
+{% block dados %}data-tipo="erro_404"{% endblock %}
 {% block corpo %}<div class="w cab"><h1>Não encontramos essa página</h1><p>Ela pode ter mudado de endereço. Estas são as matérias mais recentes.</p></div>
 <div class="w resto"><section>{% for m in materias %}{{ x.linha(m) }}{% endfor %}</section></div>{% endblock %}

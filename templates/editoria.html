@@ -2,8 +2,9 @@
 {% block titulo %}{{ nome }}: notícias e prazos | CNPJ Vigia{% endblock %}
 {% block descricao %}{{ texto }}{% endblock %}
 {% block caminho %}/noticias/editoria/{{ ed }}{% endblock %}
+{% block dados %}data-tipo="editoria" data-editoria="{{ ed }}"{% endblock %}
 {% block corpo %}
 <div class="w cab"><h1>{{ nome }}</h1><p>{{ texto }}</p></div>
-<div class="w resto"><section aria-label="Matérias">{% for m in materias %}{{ x.linha(m) }}{% else %}<p>Ainda não há matérias nesta editoria.</p>{% endfor %}</section>
-<aside class="trilho"><h2 class="rot">Próximos prazos</h2>{{ x.lista_agenda(agenda) }}<a class="mais" href="/agenda">Ver todos os prazos</a></aside></div>
+<div class="w resto"><section aria-label="Matérias" data-zona="lista">{% for m in materias %}{{ x.linha(m) }}{% else %}<p>Ainda não há matérias nesta editoria.</p>{% endfor %}</section>
+<aside class="trilho" data-zona="agenda"><h2 class="rot">Próximos prazos</h2>{{ x.lista_agenda(agenda) }}<a class="mais" href="/agenda">Ver todos os prazos</a></aside></div>
 {% endblock %}
