@@ -175,6 +175,15 @@ def calculadora():
     return pagina("calculadora.html", atual="calc")
 
 
+# Verificação do Google Search Console. Não remover: o Google confere de novo periodicamente.
+GSC = "google99d7c6919dee1bc9.html"
+
+
+@rota.get("/" + GSC)
+def verificacao_google():
+    return HTMLResponse("google-site-verification: " + GSC)
+
+
 @rota.get("/robots.txt")
 def robots():
     return PlainTextResponse(f"User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /api/\n\n"
