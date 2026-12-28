@@ -58,7 +58,7 @@ time b{display:block;font:500 32px/1 var(--serif);font-variant-numeric:lining-nu
 .m-cab h1{font-size:36px;line-height:1.06;letter-spacing:-.02em;margin:8px 0 14px}
 .m-cab .dek{font-size:19px;line-height:1.45;max-width:64ch}.m-cab .meta{margin-top:18px}
 .m-foto{max-width:1040px;margin-top:24px}
-figcaption{font-size:13px;color:var(--texto);padding-top:8px}figcaption span::before{content:"· "}
+figcaption{font-size:13px;color:var(--texto);padding-top:8px}
 .m-grade{max-width:1040px;display:grid;gap:56px;padding-top:36px;align-items:start}
 .texto{font:400 19px/1.62 var(--serif)}
 .texto>*+*{margin-top:1.05em}
