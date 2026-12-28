@@ -36,3 +36,5 @@ A VPS já roda o Coolify, que ocupa as portas 80 e 443. Use o Coolify em vez do 
 - `foto: nome` usa `site/portal/fotos/nome-1600.webp`, `nome-800.webp` e `nome-og.jpg` (1200x630).
 - Prazos ficam em `conteudo/agenda.json` e somem sozinhos quando vencem.
 - Ao corrigir uma matéria publicada, preencha `atualizado`.
+- Publicação: a VPS confere a branch `main` a cada 10 minutos (`deploy/atualizar.sh`) e publica sozinha. Se o site não responder, volta para a versão anterior. Registro em `/var/log/cnpjvigia-deploy.log`.
+- Fluxo das matérias: o rascunho fica numa branch `pauta/AAAA-MM-DD`; só vai para a `main` depois do "publica" do Antonio. Rode `python -m pytest -q test_portal.py` antes.
