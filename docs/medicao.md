@@ -1,6 +1,6 @@
 # Mapa de medição
 
-GA4: propriedade "CNPJ Vigia" (410118846, conta 288157834), fluxo `G-FCJVKV40Q7`. Código: `site/portal/medicao.js`.
+GA4: propriedade "CNPJ Vigia" (571822805, conta 288157834), fluxo `G-FCJVKV40Q7`. Código: `site/portal/medicao.js`.
 Só mede em `cnpjvigia.com.br`. Para não contar o próprio acesso, abra uma vez `https://cnpjvigia.com.br/?interno=1` em cada aparelho (`?interno=0` desfaz).
 
 **Regra:** nunca enviar CNPJ, razão social, nome, telefone ou o valor digitado. Recursos de publicidade ficam negados.
