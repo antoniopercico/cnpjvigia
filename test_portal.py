@@ -40,3 +40,13 @@ def test_xml_valido_e_404():
         xml.dom.minidom.parseString(c.get(u).content)
     assert c.get("/noticias/nao-existe").status_code == 404
     assert c.get("/noticias/editoria/x").status_code == 404
+
+
+def test_head_e_www():
+    r = c.head("/noticias")
+    assert r.status_code == 200 and not r.content
+    r = c.get("/noticias?a=1", headers={"host": "www.cnpjvigia.com.br"}, follow_redirects=False)
+    assert r.status_code == 301 and r.headers["location"] == "https://cnpjvigia.com.br/noticias?a=1"
+    r = c.get("/", headers={"host": "www.cnpjvigia.com.br"}, follow_redirects=False)
+    assert r.headers["location"] == "https://cnpjvigia.com.br/"
+    assert c.get("/").status_code == 200

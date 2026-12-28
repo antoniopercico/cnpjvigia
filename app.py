@@ -31,6 +31,33 @@ _acessos = defaultdict(deque)
 app.include_router(portal.rota)
 
 
+class EnderecoUnico:
+    """Leva o www para o domínio principal (301) e responde HEAD como GET sem corpo."""
+
+    def __init__(self, app):
+        self.app = app
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http":
+            return await self.app(scope, receive, send)
+        host = dict(scope["headers"]).get(b"host", b"").decode("latin-1")
+        if host == "www.cnpjvigia.com.br" and scope["method"] in ("GET", "HEAD"):
+            qs = scope["query_string"].decode("latin-1")
+            url = "https://cnpjvigia.com.br" + scope.get("raw_path", scope["path"].encode()).decode("latin-1") + ("?" + qs if qs else "")
+            return await Response(status_code=301, headers={"Location": url})(scope, receive, send)
+        if scope["method"] != "HEAD":
+            return await self.app(scope, receive, send)
+
+        async def sem_corpo(msg):
+            if msg["type"] == "http.response.body":
+                msg = {**msg, "body": b""}
+            await send(msg)
+        await self.app({**scope, "method": "GET"}, receive, sem_corpo)
+
+
+app.add_middleware(EnderecoUnico)
+
+
 def db():
     c = sqlite3.connect(DB, check_same_thread=False)
     c.row_factory = sqlite3.Row
