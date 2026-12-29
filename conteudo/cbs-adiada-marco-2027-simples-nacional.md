@@ -4,6 +4,7 @@ titulo_seo: CBS adiada para março de 2027: o que muda no Simples
 linha: Acordo homologado no Supremo empurrou a cobrança dos novos tributos de 1º de janeiro para 1º de março. Quem recolhe tudo pelo DAS não precisa alterar procedimentos até 28 de fevereiro.
 editoria: reforma
 publicado: 2026-12-28T00:55
+atualizado: 2026-12-29T06:48
 ordem: 1
 foto: comercio
 legenda: O adiamento deu dois meses a mais para o pequeno comércio ajustar sistemas e cadastro.
@@ -12,11 +13,15 @@ resumo: Empresa do Simples que paga tudo no DAS está dispensada de destacar CBS
 resumo: O limite maior do MEI e o fim do regime de caixa não foram adiados.
 fonte: Advocacia-Geral da União, homologação do acordo no STF | https://www.gov.br/agu/pt-br/comunicacao/noticias/ministro-toffoli-homologa-acordo-e-adia-inicio-da-reforma-tributaria-1
 fonte: Receita Federal e Comitê Gestor do IBS, comunicado conjunto | https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-conjunto-receita-federal-do-brasil-2013-rfb-e-comite-gestor-do-ibs-2013-cgibs
+fonte: Portal do RI, com Agência Brasil, julgamento vai ao plenário presencial | https://portaldori.com.br/2026/12/23/stf-julgamento-do-acordo-que-adia-a-cbs-e-o-ibs-vai-para-o-plenario-presencial-apos-destaque-de-flavio-dino-adiamento-para-1o-de-marco-de-2027-continua-valendo/
+fonte: JOTA, julgamento paralisado e data de 1º de março mantida | https://www.jota.info/coberturas-especiais/pulso-da-reforma/dino-paralisa-julgamento-sobre-adiamento-da-reforma-tributaria-mas-data-de-1o-de-marco-permanece
 fonte: Diário Oficial da União, Ato Conjunto RFB/CGIBS nº 27 | https://www.in.gov.br/web/dou/-/ato-conjunto-rfb/cgibs-n-27-de-22-de-dezembro-de-2026-752399106
 ---
 A cobrança da CBS, das novas alíquotas do IBS e do Imposto Seletivo não começa mais na virada do ano. A nova data é **1º de março de 2027**, definida em acordo que o ministro Dias Toffoli, do Supremo Tribunal Federal, homologou em 21 de dezembro.
 
-A decisão vale desde já para todo o país, mas ainda precisa ser confirmada pelo plenário da Corte. Dois dias depois, a Receita Federal e o Comitê Gestor do IBS publicaram um comunicado conjunto com as regras para janeiro e fevereiro. Os órgãos tratam o novo prazo como definitivo.
+A decisão vale desde já para todo o país, mas ainda precisa ser confirmada pelo plenário da Corte. A votação virtual foi interrompida no mesmo dia 21, a pedido do ministro Flávio Dino, e vai recomeçar em sessão presencial, sem data marcada até a última atualização. O pedido não suspendeu o adiamento.
+
+Dois dias depois da decisão, a Receita Federal e o Comitê Gestor do IBS publicaram um comunicado conjunto com as regras para janeiro e fevereiro. Os órgãos tratam o novo prazo como definitivo.
 
 ## O que vale para quem é do Simples
 
