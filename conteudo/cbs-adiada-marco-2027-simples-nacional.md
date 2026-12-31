@@ -4,7 +4,7 @@ titulo_seo: CBS adiada para março de 2027: o que muda no Simples
 linha: Acordo homologado no Supremo empurrou a cobrança dos novos tributos de 1º de janeiro para 1º de março. Quem recolhe tudo pelo DAS não precisa alterar procedimentos até 28 de fevereiro.
 editoria: reforma
 publicado: 2026-12-28T00:55
-atualizado: 2026-12-29T06:48
+atualizado: 2026-12-31T06:48
 ordem: 1
 foto: comercio
 legenda: O adiamento deu dois meses a mais para o pequeno comércio ajustar sistemas e cadastro.
@@ -13,6 +13,7 @@ resumo: Empresa do Simples que paga tudo no DAS está dispensada de destacar CBS
 resumo: O limite maior do MEI e o fim do regime de caixa não foram adiados.
 fonte: Advocacia-Geral da União, homologação do acordo no STF | https://www.gov.br/agu/pt-br/comunicacao/noticias/ministro-toffoli-homologa-acordo-e-adia-inicio-da-reforma-tributaria-1
 fonte: Receita Federal e Comitê Gestor do IBS, comunicado conjunto | https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-conjunto-receita-federal-do-brasil-2013-rfb-e-comite-gestor-do-ibs-2013-cgibs
+fonte: Receita Federal, mudanças na tributação do Simples ficam para março | https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/simples-nacional-mudancas-na-tributacao-decorrentes-da-reforma-tributaria-ficam-para-marco-de-2027
 fonte: Portal do RI, com Agência Brasil, julgamento vai ao plenário presencial | https://portaldori.com.br/2026/12/23/stf-julgamento-do-acordo-que-adia-a-cbs-e-o-ibs-vai-para-o-plenario-presencial-apos-destaque-de-flavio-dino-adiamento-para-1o-de-marco-de-2027-continua-valendo/
 fonte: JOTA, julgamento paralisado e data de 1º de março mantida | https://www.jota.info/coberturas-especiais/pulso-da-reforma/dino-paralisa-julgamento-sobre-adiamento-da-reforma-tributaria-mas-data-de-1o-de-marco-permanece
 fonte: Diário Oficial da União, Ato Conjunto RFB/CGIBS nº 27 | https://www.in.gov.br/web/dou/-/ato-conjunto-rfb/cgibs-n-27-de-22-de-dezembro-de-2026-752399106
@@ -33,6 +34,8 @@ O comunicado separa o Simples em dois grupos.
 | Escolheu recolher CBS e IBS por fora do DAS | Destaca os tributos na nota em caráter de teste, sem recolher | Começa a cobrança |
 
 A maior parte das empresas pequenas está na primeira linha. Se você não pediu a opção pelo regime regular de CBS e IBS até outubro, esse é o seu caso. Na dúvida, confirme com o contador.
+
+Em 28 de dezembro, o comitê do Simples confirmou o adiamento nas próprias regras: [as guias de janeiro e fevereiro usam as tabelas de 2026](/noticias/das-simples-nacional-janeiro-fevereiro-2027).
 
 ## O que não foi adiado
 

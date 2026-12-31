@@ -4,6 +4,7 @@ titulo_seo: Fim do regime de caixa no Simples: o DAS de dezembro
 linha: O regime de caixa do Simples Nacional termina na quinta-feira. Quem parcelou para o cliente pode levar um susto na guia que vence em 20 de janeiro.
 editoria: simples
 publicado: 2026-12-28T00:55
+atualizado: 2026-12-31T06:48
 ordem: 2
 foto: balcao
 legenda: Parcelas que o cliente só vai pagar em 2027 entram na conta de dezembro de 2026.
@@ -11,6 +12,7 @@ resumo: A regra atinge só quem escolheu o regime de caixa em 2026.
 resumo: Entram na base de dezembro todos os valores vendidos até 31 de dezembro e ainda não recebidos, inclusive parcelas a vencer.
 resumo: O valor não é tributado de novo quando o cliente pagar.
 fonte: Receita Federal, Resolução CGSN nº 196/2026 | https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/novembro/comite-gestor-do-simples-nacional-publica-novas-regras-para-o-simples-nacional-e-para-a-transicao-da-reforma-tributaria
+fonte: Receita Federal, o que foi e o que não foi adiado no Simples | https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/simples-nacional-mudancas-na-tributacao-decorrentes-da-reforma-tributaria-ficam-para-marco-de-2027
 fonte: Lei Complementar nº 123/2006, vencimento do Simples Nacional (art. 21) | https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm
 fonte: Lei Complementar nº 214/2025, reforma tributária | https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm
 ---
@@ -47,6 +49,6 @@ Se você não sabe qual é o seu regime, pergunte ao contador hoje. A escolha é
 
 ## O adiamento da reforma muda isso?
 
-Não há indicação de que mude. O [acordo homologado no Supremo](/noticias/cbs-adiada-marco-2027-simples-nacional) trata do início da cobrança da CBS, do IBS e do Imposto Seletivo, e não menciona a regra de apuração do Simples.
+Não. Em 30 de dezembro, a Receita Federal confirmou que o fim do regime de caixa vale a partir de 1º de janeiro. O que ficou para março foram [outras regras de cálculo do Simples](/noticias/das-simples-nacional-janeiro-fevereiro-2027), ligadas à cobrança da CBS e do IBS.
 
 O prazo da Defis, a declaração anual das micro e pequenas empresas, também continua: 31 de março de 2027.
