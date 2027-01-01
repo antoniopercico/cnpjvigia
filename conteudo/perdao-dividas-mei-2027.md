@@ -1,14 +1,15 @@
 ---
-titulo: Perdão de dívidas do MEI sai na sexta. Confira até quinta se os seus meses estão registrados
-titulo_seo: Perdão de dívidas do MEI 2027: o que conferir até 31/12
-linha: O cancelamento do INSS atrasado é automático em 1º de janeiro. Mas o Sebrae alerta que mês sem registro no sistema fica de fora.
+titulo: Perdão de dívidas do MEI começa a valer. Veja o que é cancelado e como conferir
+titulo_seo: Perdão de dívidas do MEI 2027: o que entra e como conferir
+linha: O cancelamento do INSS atrasado é automático e vale a partir de 1º de janeiro. Mas o Sebrae alerta que mês sem registro no sistema fica de fora.
 editoria: mei
 publicado: 2026-12-29T06:48
+atualizado: 2027-01-01T06:52
 ordem: 1
 foto: caderno
-legenda: Antes da virada do ano, vale conferir mês a mês a situação das guias do MEI.
+legenda: Vale conferir mês a mês a situação das guias do MEI.
 resumo: Será cancelada a parte do INSS das guias vencidas até 13 de outubro de 2026.
-resumo: O Sebrae recomenda resolver até 31 de dezembro os meses não apurados e as declarações em falta.
+resumo: O Sebrae recomendou resolver até 31 de dezembro os meses não apurados e as declarações em falta.
 resumo: Quem continua MEI precisa pagar em dia as guias de janeiro a junho de 2027, ou perde o benefício.
 fonte: Lei Complementar nº 238/2026, arts. 5º, 6º e 10 | https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp238.htm
 fonte: Procuradoria-Geral da Fazenda Nacional, perguntas frequentes sobre o perdão do MEI | https://www.gov.br/pgfn/pt-br/servicos/perguntas-frequentes/perguntas-frequentes-perdao-do-mei
@@ -18,7 +19,7 @@ fonte: Ministério do Empreendedorismo, página do perdão de dívida | https://
 fonte: Sebrae, guia do perdão das dívidas do MEI | https://agenciasebrae.com.br/wp-content/uploads/2026/11/Guia_Perdao_Dividas_MEI.pdf
 fonte: Receita Federal, manual da DASN-Simei | https://www8.receita.fazenda.gov.br/simplesnacional/arquivos/manual/manual_dasn-simei.pdf
 ---
-O INSS atrasado do MEI será cancelado a partir de **1º de janeiro de 2027**, sem pedido e sem taxa. Vale para guias vencidas até 13 de outubro de 2026. Antes disso, há uma conferência a fazer: segundo o Sebrae, só é perdoada a dívida que está registrada no sistema. A recomendação é resolver as pendências **até quinta-feira, 31 de dezembro**.
+O INSS atrasado do MEI é cancelado a partir de **1º de janeiro de 2027**, sem pedido e sem taxa. Vale para guias vencidas até 13 de outubro de 2026. Há uma conferência a fazer: segundo o Sebrae, só é perdoada a dívida que está registrada no sistema. A recomendação era resolver as pendências até 31 de dezembro.
 
 ## O que entra e o que fica de fora
 
@@ -32,7 +33,7 @@ O INSS atrasado do MEI será cancelado a partir de **1º de janeiro de 2027**, s
 
 Quem fechou o CNPJ ou virou microempresa também pode ter direito, se era MEI quando a dívida venceu. A exceção é a mudança com efeito retroativo a essa data.
 
-## O que conferir até quinta-feira
+## O que conferir
 
 O alerta está no guia do Sebrae. Mês que aparece como "Apurado = Não" no PGMEI, o sistema que gera a guia, ainda não virou dívida registrada. Sem registro, não há o que cancelar.
 
@@ -43,7 +44,7 @@ O alerta está no guia do Sebrae. Mês que aparece como "Apurado = Não" no PGME
 
 Declaração atrasada gera multa. Segundo o manual da Receita, o mínimo é de R$ 50, com redução de 50% para quem entrega por conta própria.
 
-O prazo de 31 de dezembro é recomendação do Sebrae. A lei não traz essa data, e as páginas oficiais consultadas não explicam o que acontece com o mês registrado depois. Por isso, é mais seguro não deixar para janeiro.
+O prazo de 31 de dezembro é recomendação do Sebrae. A lei não traz essa data, e as páginas oficiais consultadas não explicam o que acontece com o mês registrado depois. Se você ainda tem mês sem registro, confirme com o Sebrae ou com o contador como fica o seu caso. Não dá para garantir que ele entre no perdão.
 
 ## Já está na dívida ativa?
 
